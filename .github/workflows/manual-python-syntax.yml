@@ -59,5 +59,16 @@ jobs:
       - name: Check declared dependencies for known vulnerabilities
         shell: bash
         run: |
-          if [ -d new_pyfun ]; then cd new_pyfun; fi
-          pip-audit -r requirements.txt
+          set -euo pipefail
+          echo "Checkout directory: $GITHUB_WORKSPACE"
+          if [ -f "$GITHUB_WORKSPACE/new_pyfun/requirements.txt" ]; then
+            requirements="$GITHUB_WORKSPACE/new_pyfun/requirements.txt"
+          elif [ -f "$GITHUB_WORKSPACE/requirements.txt" ]; then
+            requirements="$GITHUB_WORKSPACE/requirements.txt"
+          else
+            echo 'ERROR: requirements.txt missing from checkout. Commit the whole new_pyfun project, not only the workflow or ZIP.' >&2
+            find "$GITHUB_WORKSPACE" -maxdepth 3 -name requirements.txt -print
+            exit 1
+          fi
+          echo "Auditing: ${requirements#"$GITHUB_WORKSPACE"/}"
+          python -m pip_audit -r "$requirements"
