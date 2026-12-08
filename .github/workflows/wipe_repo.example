@@ -1,4 +1,4 @@
-name: Clean Slate (Custom Keep List)
+name: Clean Slate ( Wipe Repo)
 
 on:
   workflow_dispatch:
