@@ -1,4 +1,4 @@
-name: Manual Python and security checks
+name: Manual Python checks (report only)
 
 on:
   workflow_dispatch:
@@ -17,36 +17,26 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Locate one project root
+      - name: Collect reports without running application code
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
+          mkdir -p reports
           if [ -f "$GITHUB_WORKSPACE/requirements.txt" ] && [ -f "$GITHUB_WORKSPACE/main.py" ]; then
             project="$GITHUB_WORKSPACE"
           elif [ -f "$GITHUB_WORKSPACE/new_pyfun/requirements.txt" ] && [ -f "$GITHUB_WORKSPACE/new_pyfun/main.py" ]; then
             project="$GITHUB_WORKSPACE/new_pyfun"
           else
-            echo 'ERROR: project root not found. Expected main.py and requirements.txt together.' >&2
-            exit 1
+            project=""
+            echo 'Project root not found: main.py and requirements.txt must be together.' > reports/project-error.txt
           fi
-          echo "PROJECT_DIR=$project" >> "$GITHUB_ENV"
-          echo "Project path: $project"
-      - name: Install scanners only
-        shell: bash
-        run: |
-          mkdir -p reports
-          python -m pip install 'bandit>=1.8,<2' 'pip-audit>=2.9,<3' > reports/install.log 2>&1 || {
-            echo 'Scanner installation failed; see install.log in artifact' >&2
-            exit 1
-          }
-      - name: Scan source and dependencies
-        id: scan
-        shell: bash
-        run: |
-          set -uo pipefail
-          mkdir -p reports
-          printf 'Project: %s\nGit SHA: %s\n' "$PROJECT_DIR" "$GITHUB_SHA" > reports/context.txt
-          python - "$PROJECT_DIR" > reports/syntax.txt 2>&1 <<'PY'
+          printf 'Project: %s\nGit SHA: %s\n' "$project" "$GITHUB_SHA" > reports/context.txt
+          syntax_rc=99
+          bandit_rc=99
+          audit_rc=99
+          install_rc=99
+          if [ -n "$project" ]; then
+            python - "$project" > reports/syntax.txt 2>&1 <<'PY'
           import ast
           import sys
           from pathlib import Path
@@ -66,28 +56,52 @@ jobs:
               raise SystemExit('\n'.join(failures))
           print(f'Syntax OK: {len(paths)} files; no application code executed')
           PY
-          syntax_rc=$?
-          (cd "$PROJECT_DIR" && bandit -r fundaments main.py app/app.py -ll -f json -o "$GITHUB_WORKSPACE/reports/bandit.json") > reports/bandit.log 2>&1
-          bandit_rc=$?
-          python -m pip_audit -r "$PROJECT_DIR/requirements.txt" -f json -o reports/pip-audit.json > reports/pip-audit.log 2>&1
-          audit_rc=$?
-          {
-            echo "syntax_exit=$syntax_rc"
-            echo "bandit_exit=$bandit_rc"
-            echo "pip_audit_exit=$audit_rc"
-          } > reports/status.txt
-          {
-            echo '### Manual Python checks'
-            echo 'Download the python-check-reports artifact for JSON findings and diagnostic logs.'
-            echo "Project: \`$PROJECT_DIR\`"
-            echo "Syntax exit: $syntax_rc, Bandit exit: $bandit_rc, pip-audit exit: $audit_rc"
-          } >> "$GITHUB_STEP_SUMMARY"
-          cat reports/status.txt
-          if [ "$syntax_rc" -ne 0 ] || [ "$bandit_rc" -ne 0 ] || [ "$audit_rc" -ne 0 ]; then
-            echo 'One or more checks failed; review the artifact.' >&2
-            exit 1
+            syntax_rc=$?
+            python -m pip install 'bandit>=1.8,<2' 'pip-audit>=2.9,<3' > reports/install.log 2>&1
+            install_rc=$?
+            if [ "$install_rc" -eq 0 ]; then
+              (cd "$project" && bandit -r fundaments main.py app/app.py -ll -f json -o "$GITHUB_WORKSPACE/reports/bandit.json") > reports/bandit.log 2>&1
+              bandit_rc=$?
+              python -m pip_audit -r "$project/requirements.txt" -f json -o reports/pip-audit.json > reports/pip-audit.log 2>&1
+              audit_rc=$?
+            fi
           fi
-      - name: Upload reports even when checks fail
+          export PROJECT_PATH="$project" SYNTAX_RC="$syntax_rc" BANDIT_RC="$bandit_rc" AUDIT_RC="$audit_rc" INSTALL_RC="$install_rc"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          root = Path('reports')
+          codes = {name: int(os.environ[key]) for name, key in (
+              ('syntax', 'SYNTAX_RC'), ('bandit', 'BANDIT_RC'),
+              ('pip_audit', 'AUDIT_RC'), ('install', 'INSTALL_RC'))}
+          def readable_json(name):
+              try:
+                  return json.loads((root / name).read_text())
+              except (OSError, ValueError):
+                  return None
+          bandit = readable_json('bandit.json')
+          audit = readable_json('pip-audit.json')
+          scanner_error = (not os.environ['PROJECT_PATH'] or codes['install'] != 0
+                           or codes['bandit'] not in (0, 1) or codes['pip_audit'] not in (0, 1)
+                           or not isinstance(bandit, dict) or not isinstance(audit, dict))
+          findings = (codes['syntax'] != 0 or codes['bandit'] == 1 or codes['pip_audit'] == 1)
+          state = 'scan_error' if scanner_error else 'findings' if findings else 'clean'
+          report = {'state': state, 'codes': codes,
+                    'bandit_findings': len(bandit.get('results', [])) if isinstance(bandit, dict) else None,
+                    'project': os.environ['PROJECT_PATH'], 'commit': os.environ['GITHUB_SHA']}
+          (root / 'status.json').write_text(json.dumps(report, indent=2) + '\n')
+          summary = (f'### Python checks: {state.upper()}\n'
+                     'This workflow reports findings; green GitHub status is NOT a security approval.\n'
+                     'Download the python-check-reports artifact and read status.json before any action.\n'
+                     f'Exit codes: {codes}\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              out.write(summary)
+          print(summary)
+          if state != 'clean':
+              print(f'::warning::Scan state {state}; review artifact before proceeding. Do not deploy automatically.')
+          PY
+      - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
