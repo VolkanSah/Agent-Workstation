@@ -7,9 +7,9 @@ permissions:
   contents: read
 
 jobs:
-  syntax:
+  review:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -17,58 +17,81 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Parse Python sources without importing or executing them
+      - name: Locate one project root
         shell: bash
         run: |
-          python - <<'PY'
+          set -euo pipefail
+          if [ -f "$GITHUB_WORKSPACE/requirements.txt" ] && [ -f "$GITHUB_WORKSPACE/main.py" ]; then
+            project="$GITHUB_WORKSPACE"
+          elif [ -f "$GITHUB_WORKSPACE/new_pyfun/requirements.txt" ] && [ -f "$GITHUB_WORKSPACE/new_pyfun/main.py" ]; then
+            project="$GITHUB_WORKSPACE/new_pyfun"
+          else
+            echo 'ERROR: project root not found. Expected main.py and requirements.txt together.' >&2
+            exit 1
+          fi
+          echo "PROJECT_DIR=$project" >> "$GITHUB_ENV"
+          echo "Project path: $project"
+      - name: Install scanners only
+        shell: bash
+        run: |
+          mkdir -p reports
+          python -m pip install 'bandit>=1.8,<2' 'pip-audit>=2.9,<3' > reports/install.log 2>&1 || {
+            echo 'Scanner installation failed; see install.log in artifact' >&2
+            exit 1
+          }
+      - name: Scan source and dependencies
+        id: scan
+        shell: bash
+        run: |
+          set -uo pipefail
+          mkdir -p reports
+          printf 'Project: %s\nGit SHA: %s\n' "$PROJECT_DIR" "$GITHUB_SHA" > reports/context.txt
+          python - "$PROJECT_DIR" > reports/syntax.txt 2>&1 <<'PY'
           import ast
+          import sys
           from pathlib import Path
-          root = Path('new_pyfun') if Path('new_pyfun').is_dir() else Path('.')
+          root = Path(sys.argv[1])
           paths = sorted(p for p in root.rglob('*.py')
-                         if not any(part in {'.git', '.venv', '__pycache__', 'pydeps'} for part in p.parts))
+                         if not any(part in {'.git', '.venv', '__pycache__', 'pydeps', 'new_pyfun_002'}
+                                    for part in p.relative_to(root).parts))
           if not paths:
               raise SystemExit('No Python files found')
-          failed = []
+          failures = []
           for path in paths:
               try:
                   ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
               except (SyntaxError, UnicodeError) as exc:
-                  failed.append(f'{path}: {exc}')
-          if failed:
-              raise SystemExit('\n'.join(failed))
-          print(f'Syntax OK: {len(paths)} Python files. No application code executed.')
+                  failures.append(f'{path.relative_to(root)}: {exc}')
+          if failures:
+              raise SystemExit('\n'.join(failures))
+          print(f'Syntax OK: {len(paths)} files; no application code executed')
           PY
-
-  security:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install scanners only, not the application
-        run: python -m pip install 'bandit>=1.8,<2' 'pip-audit>=2.9,<3'
-      - name: Static source scan
-        shell: bash
-        run: |
-          if [ -d new_pyfun ]; then cd new_pyfun; fi
-          bandit -r fundaments main.py app/app.py -ll
-      - name: Check declared dependencies for known vulnerabilities
-        shell: bash
-        run: |
-          set -euo pipefail
-          echo "Checkout directory: $GITHUB_WORKSPACE"
-          if [ -f "$GITHUB_WORKSPACE/new_pyfun/requirements.txt" ]; then
-            requirements="$GITHUB_WORKSPACE/new_pyfun/requirements.txt"
-          elif [ -f "$GITHUB_WORKSPACE/requirements.txt" ]; then
-            requirements="$GITHUB_WORKSPACE/requirements.txt"
-          else
-            echo 'ERROR: requirements.txt missing from checkout. Commit the whole new_pyfun project, not only the workflow or ZIP.' >&2
-            find "$GITHUB_WORKSPACE" -maxdepth 3 -name requirements.txt -print
+          syntax_rc=$?
+          (cd "$PROJECT_DIR" && bandit -r fundaments main.py app/app.py -ll -f json -o "$GITHUB_WORKSPACE/reports/bandit.json") > reports/bandit.log 2>&1
+          bandit_rc=$?
+          python -m pip_audit -r "$PROJECT_DIR/requirements.txt" -f json -o reports/pip-audit.json > reports/pip-audit.log 2>&1
+          audit_rc=$?
+          {
+            echo "syntax_exit=$syntax_rc"
+            echo "bandit_exit=$bandit_rc"
+            echo "pip_audit_exit=$audit_rc"
+          } > reports/status.txt
+          {
+            echo '### Manual Python checks'
+            echo 'Download the python-check-reports artifact for JSON findings and diagnostic logs.'
+            echo "Project: \`$PROJECT_DIR\`"
+            echo "Syntax exit: $syntax_rc, Bandit exit: $bandit_rc, pip-audit exit: $audit_rc"
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat reports/status.txt
+          if [ "$syntax_rc" -ne 0 ] || [ "$bandit_rc" -ne 0 ] || [ "$audit_rc" -ne 0 ]; then
+            echo 'One or more checks failed; review the artifact.' >&2
             exit 1
           fi
-          echo "Auditing: ${requirements#"$GITHUB_WORKSPACE"/}"
-          python -m pip_audit -r "$requirements"
+      - name: Upload reports even when checks fail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-check-reports
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 7
