@@ -1,4 +1,0 @@
-# Development requirements; exact versions and hashes must be locked before release.
-asyncpg>=0.30,<1
-cryptography>=44,<47
-python-dotenv>=1,<2
