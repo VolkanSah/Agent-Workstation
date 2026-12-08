@@ -1,0 +1,63 @@
+name: Manual Python and security checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Parse Python sources without importing or executing them
+        shell: bash
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          root = Path('new_pyfun') if Path('new_pyfun').is_dir() else Path('.')
+          paths = sorted(p for p in root.rglob('*.py')
+                         if not any(part in {'.git', '.venv', '__pycache__', 'pydeps'} for part in p.parts))
+          if not paths:
+              raise SystemExit('No Python files found')
+          failed = []
+          for path in paths:
+              try:
+                  ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+              except (SyntaxError, UnicodeError) as exc:
+                  failed.append(f'{path}: {exc}')
+          if failed:
+              raise SystemExit('\n'.join(failed))
+          print(f'Syntax OK: {len(paths)} Python files. No application code executed.')
+          PY
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install scanners only, not the application
+        run: python -m pip install 'bandit>=1.8,<2' 'pip-audit>=2.9,<3'
+      - name: Static source scan
+        shell: bash
+        run: |
+          if [ -d new_pyfun ]; then cd new_pyfun; fi
+          bandit -r fundaments main.py app/app.py -ll
+      - name: Check declared dependencies for known vulnerabilities
+        shell: bash
+        run: |
+          if [ -d new_pyfun ]; then cd new_pyfun; fi
+          pip-audit -r requirements.txt
