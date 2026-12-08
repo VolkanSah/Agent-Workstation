@@ -371,7 +371,8 @@ async def start_application(fundaments: Dict[str, Any]) -> None:
     )
 
     # --- Read HOST/PORT from app/.pyfun [HUB] ---
-    host = hub_cfg.get("HUB_HOST", "0.0.0.0")
+    # Reference adapter only: no public binding by default. Space binding requires explicit config and a completed guard.
+    host = hub_cfg.get("HUB_HOST", "127.0.0.1")
     port = int(hub_cfg.get("HUB_PORT", "7860"))  # hub_cfg bereits gelesen
 
     # --- Configure hypercorn ---

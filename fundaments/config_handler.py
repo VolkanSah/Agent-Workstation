@@ -49,9 +49,10 @@ class BootConfig:
         if mode not in {"local", "space"}:
             raise ConfigurationError("HUB_MODE invalid")
         host = required("HUB_HOST")
-        if host not in {"127.0.0.1", "0.0.0.0"}:
+        # Validation only, no socket bind. Public binding is allowed only in space mode after the guard is complete.
+        if host not in {"127.0.0.1", "0.0.0.0"}:  # nosec B104
             raise ConfigurationError("HUB_HOST invalid")
-        if mode == "space" and host != "0.0.0.0":
+        if mode == "space" and host != "0.0.0.0":  # nosec B104
             raise ConfigurationError("space must bind on 0.0.0.0")
         token = values.get("HUB_AUTH_TOKEN", "").strip()
         if mode == "space" and len(token) < 32:
