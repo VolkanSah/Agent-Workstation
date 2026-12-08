@@ -1,0 +1,6 @@
+# Lokale Abhängigkeiten für agent_client.py & mcp_server.py (NICHT für den HF Space Build!).
+# Kompatibel mit MCP Python SDK 1.x (FastMCP) und 2.x (MCPServer).
+gradio_client>=1.8.0
+mcp>=1.10.0
+# Lokale Ed25519-Request-Signatur (Privkey liegt ausschließlich lokal beim Nutzer, nie im Space):
+cryptography>=42.0.0

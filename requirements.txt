@@ -1,4 +1,22 @@
-# Development requirements; exact versions and hashes must be locked before release.
-asyncpg>=0.30,<1
-cryptography>=44,<47
-python-dotenv>=1,<2
+gradio>=5.25.0
+huggingface_hub>=2.0.0
+psutil
+pillow
+torchvision
+diffusers>=0.32.0
+transformers>=4.46.0
+accelerate
+safetensors
+sentencepiece
+protobuf
+# Dynamische Video-Pipelines (Wan / LTX / CogVideoX) & Text-Cleanup (Qwen/Wan)
+imageio>=2.34.0
+imageio-ffmpeg>=0.5.1
+ftfy>=6.2.0
+# Ed25519-Verifikation für lokal signierte Agent-Requests (Space hält NUR Public Key, nie Privkey!)
+cryptography>=42.0.0
+# WICHTIG / IMPORTANT:
+# - `spaces` NICHT hier eintragen: HF pinnt seine eigene Version auf ZeroGPU.
+# - `torch` ist auf ZeroGPU passend zur Blackwell-Runtime vorinstalliert; `torchvision` (ungepinnt)
+#   wird von pip passend zum vorhandenen torch aufgelöst und behebt die CLIP/Siglip-Warnungen.
+# - Lokale Entwicklung außerhalb von HF: `pip install spaces` separat installieren (dort ein No-op).
