@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "agent-workstation": {
+      "command": "python3",
+      "args": ["<INPUT_LOCAL_REPO_PATH>/mcp_server.py"],
+      "cwd": "<INPUT_LOCAL_REPO_PATH>",
+      "env": {
+        "AGENT_SPACE_ID": "<INPUT_SPACE_ID>",
+        "AGENT_APPROVER_PRIVKEY_PATH": "<INPUT_LOCAL_PRIVKEY_PATH>",
+        "AGENT_HF_TOKEN": "<INPUT_HF_TOKEN>",
+        "AGENT_LANG": "de",
+        "AGENT_DOWNLOAD_DIR": "<INPUT_DOWNLOAD_DIR>",
+        "AGENT_CLIENT_ALLOW_GPU": "0"
+      },
+      "timeout": 300000
+    }
+  }
+}

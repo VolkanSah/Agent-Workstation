@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "agent-workstation": {
+      "type": "stdio",
+      "command": "python3",
+      "args": ["<INPUT_LOCAL_REPO_PATH>/mcp_server.py"],
+      "env": {
+        "AGENT_SPACE_ID": "<INPUT_SPACE_ID>",
+        "AGENT_APPROVER_PRIVKEY_PATH": "${AGENT_APPROVER_PRIVKEY_PATH}",
+        "AGENT_CLIENT_ALLOW_GPU": "0"
+      }
+    }
+  }
+}
