@@ -13,16 +13,25 @@ sdk_version: 6.33.0
 hf_oauth: true
 ---
 
-# 🛠️ Agent Workstation (DE / EN)
+##### AI get smarter, not perfect but smarter so i get an Problem:
+My Problem: Playing with agents, then seeing limits for Linux backends for different commercial systems.
+Asking myself: Why not give your agent 192 CPUs, 2 TB RAM + a half or, if needed, a full RTX 6000 Pro?
+So what do I do... I know, crazy...
+Steps:
 
-> PR #12 / Messung: Bildjobs geben CPU-Preload, CUDA-Transfer, Inferenz und sonstige Zeit **innerhalb des GPU-Aufrufs** getrennt als `phase_times` in der bestehenden Owner-Job-Metadatenantwort aus. Das ist **keine Hugging-Face-Abrechnung** und weder Quota-Debit noch Warteschlangenzeit. / Image job timings are diagnostic measurements, not billing evidence. No new GPU endpoint, model configuration, or duration change.
+
+# Agent Workstation (DE / EN)
 
 
-> PR #11 / Review: backend-owned ZeroGPU CUDA-emulation staging is **disabled by default**. Gradio only calls the backend and displays owner status. To experiment later, set `AGENT_STARTUP_CUDA_MODEL` to a reviewed public model repo ID in Space settings **only after separate approval**; it preloads CPU weights and stages CUDA emulation in the main module thread before building Blocks. Do not set it casually: startup may block, use RAM/disk, or fail back to existing CPU behavior. No GPU execution or quota change is part of this PR. / Backend-Vorbereitung ist standardmäßig AUS; keine Änderung an Secrets, Mounts oder laufenden Jobs durch den PR.
-
-
-> PR #10 preview / Vorschau: A read-only owner monitor under the existing Gradio entry point bridges Studio's guarded actor to a small transport-neutral hub policy/audit core. No CPU job, GPU, stop, database or public write capability is migrated by this PR. / Die schreibenden Funktionen, GO-Rücknahme, Datenbank und Kundenrechte werden in diesem Schritt **nicht** umgestellt. The existing Studio UI remains the active app.
-
+1. I craft a small, simple CLI server and give it fine-grained access, really minimal.
+2. Hmm, lost my mind. It must work on CPU, ZeroGPU, and GPU on demand. Problem: most code on the web pushes all stuff to the GPU and says: "Work!" And if not, then... WTF. See the problem and fix it.
+3. See problems with Spaces if an agent runs and uses a Space: I have no chance with normal Python to solve the problem so easily, so bridge tons of code, so many dummies.
+4. ...but then I remember... WTF Volkan, you learned all that Gradio shit last time and taught your...
+5. Understand the problem for free users, paid users, and enterprise users: they only had quota with limits.
+6. Then I re-read the Gradio audit—WTF, I hate it—but if your Gradio chain is clean, then...
+7. Just a result and boilerplate; the UI is only to play (has Gradio API, too) because we know how often HF changes stuff.
+8. So that means we have MCP (SSE / streamable HTTP) and REST (Gradio_API), so any agents or clients can work with it.
+9. Read docs before you ask—I kick AI in the balls to write it right.
 <!-- Docs updated: 2026-12-07 13:13 UTC -->
 
 Bilingual (Deutsch/English) Gradio workstation on Hugging Face Spaces for **CPU-first** agent workflows,
