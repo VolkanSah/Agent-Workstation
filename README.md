@@ -13,14 +13,23 @@ sdk_version: 6.33.0
 hf_oauth: true
 ---
 
+---
+
+<details><summary>My Problem
+  
+</summary>
+
+
 ##### AI get smarter, not perfect but smarter so i get an Problem:
-My Problem: Playing with agents, then seeing limits for Linux backends for different commercial systems.
-Asking myself: Why not give your agent 192 CPUs, 2 TB RAM + a half or, if needed, a full RTX 6000 Pro?
+
+> Heads up: Might seriously confuse you. Read the entire /docs first, then read these lines—it'll make way more sense.
+
+Playing with agents/tools, then seeing limits for Linux backends for different commercial systems. #WTF! 😠 <2 GB RAM and want test numpy + panda script with diffusers? They Kidding, how long will it take? And will the agent eat tokens like smarties? A got chance! 
+Asking myself: Why not give your agent 192 CPUs, 2 TB RAM + a half or, if needed, a full RTX 6000 Pro? Load only what you want and fuck the hole builds to test, extract or repair code for LLM,ML, Video,Images but i need my bash! I am the killer not my agent or systems themself! 
 So what do I do... I know, crazy...
-Steps:
 
-
-# Agent Workstation (DE / EN)
+### Steps of madness cuase HF sucks but need POWER!
+> ⚠️ Raw outputs of an unconstrained dev - if it's legal and makes sense, why not build it?
 
 
 1. I craft a small, simple CLI server and give it fine-grained access, really minimal.
@@ -32,8 +41,14 @@ Steps:
 7. Just a result and boilerplate; the UI is only to play (has Gradio API, too) because we know how often HF changes stuff.
 8. So that means we have MCP (SSE / streamable HTTP) and REST (Gradio_API), so any agents or clients can work with it.
 9. Read docs before you ask—I kick AI in the balls to write it right.
+
+
+ </details>
+
+ ---
 <!-- Docs updated: 2026-12-07 13:13 UTC -->
 
+# Agent Workstation (DE / EN)
 Bilingual (Deutsch/English) Gradio workstation on Hugging Face Spaces for **CPU-first** agent workflows,
 with **fail-closed HF-OAuth security**, a **compact live Task Manager**, portable **Blender Cycles**,
 **dynamic Diffusers image & video pipelines** (FLUX, SDXL, Qwen-Image, Wan, single-file `.safetensors` + LoRAs),
