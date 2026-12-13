@@ -173,3 +173,29 @@ and custom automation – **no OpenAI support/adapters**, no hardcoded personal 
 - `agent_client.py`, `mcp_server.py`, `requirements-client.txt`, `integrations/` – local SDK/CLI (with local Ed25519 signing) & 30-tool MCP stdio server
 - `tests/test_offline.py` – offline/CPU security & E2E Blender tests (0 GPU)
 - `docs/` – `SECURITY.md`, `LIMITS.md`, `RULES.md`, `MCP.md`, `WEB_AGENT_PROMPT.md`
+
+
+## 🇹🇷 Türkçe
+
+### Öne Çıkanlar
+
+* **Tasarım gereği fail-closed (güvenli kapanma):** Tek seferlik env önyüklemesi (bootstrap) ve uygulama gizli anahtarlarının (secrets) bellekten temizlenmesi; alt süreçler (child env) için yalnızca izin listesi (allowlist) kullanımı; başlangıçtaki Gradio `/config` çıktısının sıfır özel değer içermesi; her dinleyicinin (`api_name=False` dahil) her çağrıda rolleri `gr.State` yerine doğrudan `gr.OAuthProfile` üzerinden yeniden türetmesi.
+* **Kararlı sahip (owner) kimliği:** İlk sahip girişinde HF-OIDC `sub` değerinin sabitlenmesi (`bucket_rules/owner_identity.json`) veya `AGENT_OWNER_SUB` ile zorunlu kılınması – kullanıcı adı değişikliklerine veya hesap geri dönüşümüne karşı tamamen dayanıklıdır. Sahip girişi doğrudan `*.hf.space` URL'si üzerinden yapılmalıdır (iframe içindeki üçüncü taraf çerez kısıtlamaları nedeniyle).
+* **Yerel öncelikli (local-first) imzalama:** İsteğe bağlı yerel Ed25519 istek imzalama (Space üzerinde `AGENT_APPROVER_PUBKEY`) ve yerel onay işçiniz (approval worker) için anahtarsız öneri posta kutusu (proposal mailbox). Özel anahtarlar (private keys) hiçbir zaman Space üzerinde tutulmaz.
+* **Dinamik modeller (görsel ve video):** Sabit kodlanmış beyaz liste (whitelist) yoktur. `/inspect_model` herhangi bir HF diffusers ardışık düzenini (`model_index.json` + safetensors boyutları) çözümler – FLUX, SDXL, Qwen-Image, Wan video, tek dosyalık `.safetensors` ve üst üste eklenmiş LoRA'lar (özel/gizli varlıklar yalnızca sahip erişimine açıktır). Yükleme, aktarım ve çıkarım (inference) süreleriyle birlikte `cold` / `warm` / `hot` çalışma durumlarını raporlar.
+* **Gerçekçi Görev Yöneticisi ve Ajan↔Tarayıcı köprüsü:** Kompakt tek satırlık üst bilgi, yığın belleği (`anon`) geri kazanılabilir sayfa önbelleğinden (`file`) ayıran tekil ölçüm seti, kategori bazlı PSS (`System/App/Tools/AI`), 3 sn otomatik yenileme (1–60 sn) ve doğrulanmış herhangi bir sahip tarayıcı oturumundan ajan tarafından başlatılan işlere canlı bağlanma/durdurma desteği.
+* **Çift depolama alanlı (dual-bucket) herkese açık vitrin (isteğe bağlı kapatılabilir):** `public_showcase_files/<key>` yolu `/public_files` altına bağlanan herkese açık okunabilir depolama alanına (`<user>/public_showcase_files`: statik `index.html` demo sayfası, `manifest.json`, `steps/`, `gallery/`, `public_index.json`) yönlendirilir; ikinci bir bucket bağlı değilse `/data/public_showcase_files/` dizinine geri döner. Yalnızca sahip korumalı uygulama uç noktaları yazma (`/publish_file`, maks. `AGENT_PUBLIC_MAX_FILE_MB`, gizli dosya adları engelli, deterministik `gallery/<hash8>_<name>`) veya temizleme (`/cleanup_public`, varsayılan olarak dry-run, temel eğitim dosyaları korumalı) yapabilir. Misafirler sıkı şekilde sınırlandırılmış bir Blender demosu alır (AST sahne oluşturucu izin listesi + takma ad çözümleme + kısıtlanmış çalışma zamanı yerleşik işlevleri); misafir GPU kullanımı HF girişi gerektirir ve **misafirin kendi ZeroGPU kotasını** kullanır.
+* **Dayanıklı delta-sync ve süreç grubu güvenliği:** Bucket'a dosya bazında anında kalıcı kayıt, yalnızca farkları (delta) eşitleyen çalışma alanı senkronizasyonu, SHA256 doğrulamalı çok iş parçacıklı Blender kurulumu, `exec` sonrası render ayarlarının zorunlu uygulanması ve kısmi günlükler (logs) ile tamamlanmış kareleri döndüren tam süreç grubu zaman aşımı (`SIGTERM → SIGKILL`).
+
+### Depo (Repository) Yapısı
+
+* `app.py`, `i18n.py` – fail-closed Gradio arayüzü, Verify-First yükleme, 34 korumalı adlandırılmış API, DE/EN dil bağlantıları, canlı `AGENTS.md`
+* `runtime_config.py`, `security_guard.py` – env önyüklemesi, `SecretBox` + temizleyici (scrubber), OIDC `sub` ve Ed25519 kimlik doğrulaması, yük (payload) içermeyen reddetme denetimi, evrensel dinleyici koruması
+* `jobregistry.py`, `mailbox.py` – oturumlar arası iş bağlama/durdurma kayıt defteri ve anahtarsız yerel işçi öneri posta kutusu
+* `models.py` – dinamik Hub model incelemesi, RAM korumalı CPU ön yüklemesi (`cold/warm/hot`), LoRA'lar/filtreler, yığın (heap) doğrulamalı bellekten boşaltma
+* `workers.py` – süreç grubu çalıştırıcısı, canlı günlük üreteçleri, misafir AST korumalı alanı (sandbox) ve sınırları, SHA256/çok iş parçacıklı Blender yükleyicisi, `exec` sonrası kural zorlama, görsel/video çıkarımı
+* `taskmgr.py`, `limits.py` – cgroup CPU/heap/cache metrikleri, kategorize edilmiş PSS süreç tablosu, korumalı FUSE/sunucu PID'leri, izin listeli alt süreç ortamı (child env)
+* `storage.py` – çift bucket yönlendiricisi (`/data` özel + `/public_files` herkese açık + `list_bucket_tree` API yedeği), kapsam güvenli bucket algılama, TOFU `sub` sabitleme, delta senkronizasyonu, özel ve genel dizinler, `/cleanup_storage` + `/cleanup_public`, korumalı yayınlama
+* `agent_client.py`, `mcp_server.py`, `requirements-client.txt`, `integrations/` – yerel SDK/CLI (yerel Ed25519 imzalama ile) ve 30 araçlı MCP stdio sunucusu
+* `tests/test_offline.py` – çevrimdışı/CPU güvenlik ve uçtan uca (E2E) Blender testleri (0 GPU)
+* `docs/` – `SECURITY.md`, `LIMITS.md`, `RULES.md`, `MCP.md`, `WEB_AGENT_PROMPT.md`
