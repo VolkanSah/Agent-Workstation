@@ -1,68 +1,49 @@
 # Code of Conduct
 
-## The Short Version
+## One rule
 
-Build things that work. Understand what you ship. Don't use this to harm people.
+**Build freely. Treat people, their work and their resources with respect.**
 
----
+I made this because I got tired of AI slop, endless builds, restarts and waiting hours for a GPU Space to recover. If something useful is possible, I want us to try it instead of accepting artificial limits. I release this project under AGPL-3.0 so others can use, study, change and share it without asking a corporation for permission.
 
-## What This Project Stands For
+Freedom is not permission to burn someone else's GPU quota, leak their data, attack their Space or make another contributor's day miserable. Challenge ideas and code as hard as you like. Do not harass people, threaten them, discriminate against them, publish private information or claim a test passed when it did not. Tell us what actually worked and what still broke.
 
-The MCP ecosystem is full of servers built for the demo, not for production. Hardcoded keys, zero sandboxing, `os.environ` everywhere — and nobody reads the code before forking it.
-
-This project exists as a counter-example. The goal is not to be the most popular MCP server. The goal is to be one that people can actually trust — and learn from.
-
-That shapes what kind of community belongs here.
+If a conversation gets heated, the maintainer may ask people to pause, move a security report to a private channel or remove behavior that harms others. Decisions should be about conduct and project safety, not whether someone agrees with a company or uses a particular model. Report security issues privately as described in [`SECURITY.md`](SECURITY.md).
 
 ---
 
-## What We Expect
+<details>
+  <summary> 🇩🇪 Deutsch
 
-**Understand before you contribute.**  
-Read the architecture. Understand why `app/*` can't touch `fundaments/`. Understand why there are two databases. If something seems over-engineered, ask first — there's usually a reason.
+  </summary>
 
-**Security is not optional.**  
-Don't submit PRs that weaken the sandbox, expose secrets through new code paths, or add convenience features that bypass the Guardian pattern. If you think a security boundary is wrong, open an issue and argue the case — don't just route around it.
+## Eine Regel
 
-**AI is a tool, not a co-author.**  
-Using AI to help write code, docs, or tests is fine. Submitting AI-generated code you don't understand is not. You are responsible for what you put your name on. If you can't explain it in a code review, it doesn't belong here.
+**Baue frei. Behandle Menschen, ihre Arbeit und ihre Ressourcen mit Respekt.**
 
-**Be direct, not brutal.**  
-Bad code should be called bad code. Vague encouragement helps nobody. But there's a difference between "this approach has a security problem because..." and being dismissive. Explain the problem. Propose a fix. Move on.
+Ich habe das gebaut, weil mich KI-Slop, endlose Builds, Restarts und stundenlanges Warten auf einen wieder funktionierenden GPU-Space genervt haben. Wenn etwas Sinnvolles möglich ist, möchte ich es ausprobieren, statt künstliche Grenzen zu akzeptieren. Deshalb steht das Projekt unter AGPL-3.0: Andere dürfen es nutzen, untersuchen, verändern und weitergeben, ohne einen Konzern um Erlaubnis zu bitten.
 
-**No hype, no growth-hacking.**  
-Don't open issues asking to add integrations just because they're trending. Don't submit PRs that add features nobody asked for to pad a portfolio. This is a security-focused project — new features get scrutinized for attack surface, not applauded for volume.
+Freiheit heißt nicht, fremde GPU-Quota zu verbrauchen, Daten offenzulegen, Spaces anzugreifen oder anderen Contributors das Leben schwer zu machen. Kritisiere Ideen und Code direkt. Belästige, bedrohe oder diskriminiere keine Menschen, veröffentliche keine privaten Informationen und behaupte nicht, ein Test sei bestanden, wenn du ihn nicht durchgeführt hast. Sag ehrlich, was funktioniert und was noch kaputt ist.
 
----
+Wenn es hitzig wird, kann der Maintainer um eine Pause bitten, Sicherheitsmeldungen in einen privaten Kanal verlagern oder schädliches Verhalten unterbinden. Dabei geht es um Verhalten und Projektsicherheit, nicht darum, ob jemand einen Konzern mag oder welches Modell jemand benutzt. Sicherheitslücken bitte privat gemäß [`SECURITY.md`](SECURITY.md) melden.
 
-## What We Don't Tolerate
-
-- Using this project to harm, surveil, or exploit others — the [ESOL v1.1](ESOL) license makes this automatic grounds for termination of all rights
-- Submitting intentionally malicious code, backdoors, or obfuscated logic
-- Harassment, discrimination, or personal attacks — in issues, PRs, or discussions
-- Deliberate misrepresentation of how the code works in documentation or comments
+</details>
 
 ---
 
-## On Contributing
+<details>
+  <summary> 🇹🇷 Türkçe
 
-Before opening a PR:
+  </summary>
 
-1. Open an issue first for anything non-trivial — discuss the approach before writing the code
-2. Make sure your change doesn't break the sandbox rules (see [SECURITY.md](SECURITY.md))
-3. Write code you'd be comfortable explaining line by line in a review
-4. If you add a provider, add the dummy class pattern — future contributors will thank you
+## Tek kural
 
-Small, focused PRs get reviewed faster than large ones. A PR that fixes one thing well is worth more than one that does five things loosely.
+**Özgürce üret. İnsanlara, emeklerine ve kaynaklarına saygı göster.**
 
----
+Bu projeyi yapmamın nedeni yapay zeka çöplüğünden, bitmeyen build ve yeniden başlatmalardan ve bir GPU Space'in tekrar çalışması için saatlerce beklemekten bıkmış olmam. Yararlı bir şey mümkünse yapay sınırları kabullenmek yerine denemek istiyorum. Proje bu yüzden AGPL-3.0 altında: başkaları bir şirketten izin istemeden onu kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilir.
 
-## Enforcement
+Özgürlük başkasının GPU kotasını tüketme, verilerini sızdırma, Space'ine saldırma ya da katkı veren insanlara kötü davranma hakkı değildir. Fikirleri ve kodu sertçe eleştirebilirsin. İnsanları taciz etme, tehdit etme, ayrımcılık yapma, özel bilgilerini yayımlama veya yapmadığın bir testi geçmiş gibi gösterme. Neyin çalıştığını ve neyin hâlâ bozuk olduğunu dürüstçe anlat.
 
-Violations of the ethical use constraints in ESOL v1.1 are reported to the author directly and, where appropriate, to relevant authorities. There's no three-strikes policy for deliberate misuse.
+Tartışma sertleşirse maintainer ara verilmesini isteyebilir, güvenlik bildirimlerini özel bir kanala taşıyabilir veya başkalarına zarar veren davranışları durdurabilir. Kararlar bir şirketi sevip sevmemeye veya kullanılan modele değil, davranışa ve proje güvenliğine dayanmalıdır. Güvenlik açıklarını [`SECURITY.md`](SECURITY.md) uyarınca özel olarak bildir.
 
-For everything else — bad behavior in the community, violations of the conduct guidelines above — the maintainer will handle it case by case. The goal is to keep the project useful and trustworthy, not to maintain a leaderboard of infractions.
-
----
-
-*This project was built by someone who wanted to understand how things actually work — not how they look in a README. That's the kind of contributor who belongs here.*
+</details>
