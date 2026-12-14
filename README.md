@@ -48,6 +48,10 @@ I am a lazy admin. That means I would rather spend a week building a workstation
 
 ---
 
+##### Hate reading? Know what you do? Crazy enought? read [lazy_ones.md](lazy_ones.md) its realy short. i swear!
+
+---
+
 # Agent Workstation - boilerplate (DE / EN )
 > TR soon, sorry
 
