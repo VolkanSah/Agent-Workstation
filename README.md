@@ -8,7 +8,7 @@ python_version: '3.12'
 app_file: app.py
 pinned: false
 license: agpl-3.0
-short_description: Highly intelligent agent workstation boilerplate 
+short_description: Dynamic agent workstation boilerplate 4ZeroGPU2
 sdk_version: 6.33.0
 hf_oauth: true
 ---
