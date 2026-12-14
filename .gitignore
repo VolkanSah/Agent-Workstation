@@ -30,6 +30,7 @@ mcp_config.*.json
 studio/adapters/__pycache__/*
 tests/__pycache__/*
 
+
 # Runtime / Daten
 *.db
 *.db-wal
