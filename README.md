@@ -9,7 +9,7 @@ license: apache-2.0
 short_description: Secure Multi-HUB i craft since month
 ---
 
-
+# ℹ️   Old HUb will be intigrated soon
 
 # Universal AI Hub 🛡️
 > 🚧 **Status:** Under active development. Built strictly for private spaces with hardened anti-spam and anti-scammer guardrails. Use at your own discretion.
