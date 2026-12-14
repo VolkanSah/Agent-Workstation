@@ -48,7 +48,7 @@ So what do I do... I know, crazy...
  ---
 <!-- Docs updated: 2026-12-07 13:13 UTC -->
 
-# Agent Workstation (DE / EN)
+# Agent Workstation - boilerplate (DE / EN)
 Bilingual (Deutsch/English) Gradio workstation on Hugging Face Spaces for **CPU-first** agent workflows,
 with **fail-closed HF-OAuth security**, a **compact live Task Manager**, portable **Blender Cycles**,
 **dynamic Diffusers image & video pipelines** (FLUX, SDXL, Qwen-Image, Wan, single-file `.safetensors` + LoRAs),
