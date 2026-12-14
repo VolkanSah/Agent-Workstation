@@ -15,224 +15,242 @@ hf_oauth: true
 
 ---
 
+
+---
+
 <details><summary>My Problem
-  
+
 </summary>
 
+##### AI gets smarter. I get a problem.
 
-##### AI get smarter, not perfect but smarter so i get an Problem:
+> Heads up: This might seriously confuse you. Read `/docs` first, then come back here. It will make a lot more sense.
 
-> Heads up: Might seriously confuse you. Read the entire /docs first, then read these lines it'll make way more sense.
+I play with agents and tools, then run into the limits of tiny Linux backends in commercial systems. Less than 2 GB RAM, and I want to test a NumPy or pandas script alongside Diffusers? Are they kidding? How long will that build take, and how many tokens will the agent eat while waiting? WTF! 😠
 
-Playing with agents/tools, then seeing limits for Linux backends for different commercial systems. #WTF! 😠 <2 GB RAM and want test numpy + panda script with diffusers? They Kidding, how long will it take? And will the agent eat tokens like smarties? A got chance! 
-Asking myself: Why not give your agent 192 CPUs, 2 TB RAM + a half or, if needed, a full RTX 6000 Pro? Load only what you want and fuck the hole builds to test, extract or repair code for LLM,ML, Video,Images but i need my bash! I am the killer not my agent or systems themself! 
-So what do I do... I know, crazy...
+I am a lazy admin. That means I would rather spend a week building a workstation than repeat the same setup, model build and test fifty times. Give an agent the CPU, RAM or GPU that a task actually needs, when that hardware is available. Keep the expensive stuff under human control. I want my bash, my logs and my kill switch. I decide when to stop a job, not a mysterious platform.
 
-### Steps of madness cuase HF sucks but need POWER!
-> ⚠️ Raw outputs of an unconstrained dev - if it's legal and makes sense, why not build it?
+### Steps of madness, because I need power
 
+> ⚠️ Raw notes from an unconstrained developer. If it is legal, useful and can be made safe, why not try?
 
-1. I craft a small, simple CLI server and give it fine-grained access, really minimal.
-2. Hmm, lost my mind. It must work on CPU, ZeroGPU, and GPU on demand. Problem: most code on the web pushes all stuff to the GPU and says: "Work!" And if not, then... WTF. See the problem and fix it.
-3. See problems with Spaces if an agent runs and uses a Space: I have no chance with normal Python to solve the problem so easily, so bridge tons of code, so many dummies.
-4. ...but then I remember... WTF Volkan, you learned all that Gradio shit last time and taught your...
-5. Understand the problem for free users, paid users, and enterprise users: they only had quota with limits.
-6. Then I re-read the Gradio audit; WTF, I hate it but if your Gradio chain is clean, then...
-7. Just a result and boilerplate; the UI is only to play (has Gradio API, too) because we know how often HF changes stuff.
-8. So that means we have MCP (SSE / streamable HTTP) and REST (Gradio_API), so any agents or clients can work with it.
-9. Read docs before you ask. I kick AI in the balls to write it right.
+1. Build a small CLI and give it fine-grained, minimal access.
+2. Make it work CPU-first, with ZeroGPU or dedicated GPU only when the job needs it. A model that insists on putting everything on CUDA needs a better workflow, not another blind retry.
+3. Discover that an agent needs jobs, storage, identity, limits, logs and a way to recover when a Space restarts. A Python function alone is not enough.
+4. Remember all the Gradio chains we already built and tested. I hate repeating them, but they taught us how to make the UI useful.
+5. Account for different hardware and quotas. Free, paid and enterprise users do not get the same resources, and requested GPU duration is not a billing receipt.
+6. Keep the server-side guards. Hiding a button is not authorization, and an agent must not get rights by claiming to be the owner.
+7. Give agents a working tool and give humans a UI for login, testing, watching and emergency stop.
+8. The current MCP server uses **stdio** and a local client that calls guarded Gradio APIs. Gradio also exposes its own API. SSE, Streamable HTTP and a separate REST service are ideas for later, not transports this repository already ships.
+9. Read the docs before asking the agent to act. Then play with it for real.
 
+</details>
 
- </details>
+---
 
- ---
-<!-- Docs updated: 2026-12-07 13:13 UTC -->
+# Agent Workstation - boilerplate (DE / EN / TR)
 
-# Agent Workstation - boilerplate (DE / EN)
-Bilingual (Deutsch/English) Gradio workstation on Hugging Face Spaces (and similar) & local for **CPU-first** agent workflows,
-with **fail-closed HF-OAuth security** for Gradio UI, a **compact live Task Manager**, portable **Blender Cycles**,
-**dynamic Diffusers image & video pipelines** (FLUX, SDXL, Qwen-Image, Wan, single-file `.safetensors` + LoRAs),
-and a Linux-style **dual HF Bucket** layout: **private `/data`** + optional dedicated **public `/public_files`** for demo pages & showcase.
+Give your agents room to work. Start with the hardware you have and scale when your account, Space and budget allow it. Hate rebuilding models and waiting to test AI ideas? This is an agent-first workstation with MCP over stdio, a guarded Gradio API and a human UI for login, previews, logs and stopping jobs. Read `/docs` first. Really! 😄
 
-Designed for open standards (**`gradio_client` + MCP**): works with any MCP-compatible client, shell/web agents,
-and custom automation – **no OpenAI support/adapters**, no hardcoded personal IDs, and **private signing keys stay local**.
-
-
+Hardware figures such as 2 CPUs with 16 GB RAM or 192 CPUs, 2 TB RAM and an RTX 6000 Pro describe possible configurations, **not** a free-tier entitlement or a promise that a specific Space offers them. Check current availability, price, quota and permissions before running expensive jobs.
 
 ---
 
 <details>
-
   <summary> 🇩🇪 Deutsch
-    
+
   </summary>
 
-#### 📚 **Dokumentation / Docs:**
-- [`CHANGELOG.md`](./CHANGELOG.md) – Versionshistorie mit Zeitstempeln / Timestamped history
-- [`AGENTS.md`](./AGENTS.md) – Auto-generiertes Space-Briefing / Auto-generated live agent briefing
-- [`docs/SECURITY.md`](./docs/SECURITY.md) – **Vertrauensgrenzen, OAuth-`sub`-Pinning, Ed25519 & lokaler Worker / Trust boundaries**
-- [`docs/WEB_AGENT_PROMPT.md`](./docs/WEB_AGENT_PROMPT.md) – **Sitzungs-Startvorlage für Web-Agents / Session kickoff prompt**
-- [`docs/MCP.md`](./docs/MCP.md) – Universeller Client (`agent_client.py`) & MCP-Setup (30 Tools)
-- [`docs/LIMITS.md`](./docs/LIMITS.md) – Gemessene Limits, Heap vs. Page-Cache & Gast-Caps / Limits & guest caps
-- [`docs/RULES.md`](./docs/RULES.md) – Agenten-Regelwerk / Agent ruleset
-- [`docs/ROADMAP.md`](./docs/ROADMAP.md) – **IST/Befunde/offene Fragen/Plan** für Python-Backend, optionalen Public-Infobereich und Docker (nicht implementiert)
+### Worum geht es?
 
-> **Platzhalter-Konvention / Placeholder convention:** `<INPUT_SPACE_ID>` (`<your-user>/<your-space>`),
-> `<INPUT_HF_TOKEN>`, `<INPUT_OWNER_KEY>`, `<INPUT_APPROVER_PUBKEY>`, `<INPUT_BUCKET_ID>`, `<INPUT_LOCAL_REPO_PATH>`.
+Eine Agenten-Workstation auf Hugging Face Spaces oder lokal, zuerst für CPU-Aufgaben. Agenten arbeiten über den lokalen MCP-stdio-Server und `agent_client.py` mit den geschützten Gradio-Endpunkten. Die Gradio-Oberfläche ist für Menschen da: HF-Login, Tests, Vorschauen, Live-Logs und Not-Aus. Ein eigener MCP-Streamable-HTTP- oder Quart-Dienst ist **noch nicht** Bestandteil dieser App.
 
+Ich baue lieber einmal ordentlich, statt Modelle und Tests immer wieder von Hand aufzusetzen. Welche CPU-, RAM- und GPU-Hardware verfügbar oder kostenlos ist, hängt vom konkreten Space und Tarif ab. GPU-Arbeit braucht eine bewusste Freigabe; die angeforderte Laufzeit ist keine gemessene Abrechnung.
 
-### Highlights
-- **Fail-closed Sicherheit von Grund auf:**
-  - Einmaliger Env-Bootstrap → App-Secrets werden aus `os.environ` gelöscht; Kindprozesse bekommen eine strikte Allowlist-Env (0 Secrets).
-  - Initiale Gradio-`/config` enthält **keine** privaten Werte; erst nach serverseitiger `gr.OAuthProfile`-Verifikation beim Seitenaufruf werden Owner-Tools eingeblendet.
-  - **Jeder** Event-Listener (auch `api_name=False`) prüft die Rolle pro Aufruf frisch – niemals aus `gr.State`.
-  - Owner-Erkennung über die stabile HF-OIDC-**`sub`** (TOFU-Pinning in `bucket_rules/owner_identity.json` oder `AGENT_OWNER_SUB`) → sicher gegen Username-Umbenennung/-Recycling.
-- **Lokale Signaturen statt Schlüssel im Space:** Agenten signieren Requests lokal per **Ed25519** (Space kennt nur `AGENT_APPROVER_PUBKEY`). Für lokale Dateiänderungen auf deinem Rechner dient der Space als reine **Proposal-Mailbox** – dein `PRIVKEY` bleibt lokal im Approval-Tool. Details: [`docs/SECURITY.md`](./docs/SECURITY.md).
-- **Dynamische Modelle ohne Whitelist (Bild & Video):** Sag deinem Agenten einfach „lade FLUX / Wan / Qwen-Image / Checkpoint X“. `/inspect_model` liest `model_index.json` + Gewichtsgrößen vom Hub, prüft Container-RAM und lädt auf CPU (0 GPU-Sekunden). Jeder Lauf meldet **`cold` / `warm` / `hot`** inkl. Lade-, Transfer- und Inferenzzeit. Eigene `.safetensors`, LoRAs (Stacking mit `scale`) und Filter sind strikt Owner-only.
-- **Schmaler Header & ehrlicher Task-Manager:** 1-Zeilen-Sticky-Header mit `LoginButton` + kompaktem `DE | EN`-Switch. CPU/RAM-Balken nur einmal im Task-Manager; **Heap (`anon`)** getrennt von freigebarem **Page-Cache (`file`)**; `<1%` statt `0%`. Auto-Refresh ab Start an (3 s, Slider 1–60 s), Kategorien `System · App · Tools/Tasks · AI/Modelle`, PSS statt RSS, `hf-mount` geschützt.
-- **Job-Not-Aus:** Im Task-Manager eine Zeile unter „Meine Jobs“ auswählen (Job-ID erscheint im Feld), „Confirm stop“ anhaken und „Stop Job“ klicken. Der Button läuft außerhalb der Gradio-Queue und prüft serverseitig weiterhin Actor + PGID; das kurze orange Blinken beim Task-Runner-Log ist nur die normale Live-/Queue-Anzeige.
-- **Agent ↔ Browser verbinden:** Laufende Agent-Jobs (MCP/SDK) erscheinen dank serverseitiger Job-Registry in deiner Browser-Sitzung → **Live-Log attachieren** & **Prozessgruppe stoppen**.
-- **Echte Doppel-Bucket-Trennung & Showcase (abschaltbar):** Virtuelle Pfade `public_showcase_files/<key>` landen – sofern gemountet – direkt im **öffentlichen Demo-Bucket `/public_files`** (`<user>/public_showcase_files`: `index.html` Demo-Seite, `manifest.json`, `steps/`, `gallery/`, `public_index.json`); ohne zweiten Bucket greift der Präfix-Fallback im privaten Bucket. **Schreiben & Löschen im Public-Bucket nur über Owner-geguardete App-Endpunkte** (`/publish_file`, `/cleanup_public` mit Dry-Run-Default & geschütztem Kern-Tutorial – Agent mit Owner-Key/Ed25519 darf säubern). Tutorial-Tab ganz rechts; Gäste rendern eine hart gecapte Blender-Demo (**AST-Szenebau-Allowlist + Alias-Auflösung + Restricted Builtins**), GPU nur mit HF-Login auf **eigener ZeroGPU-Quota des Gasts**.
-- **Blender-Ergebnis im Browser:** Die Galerie erscheint erst nach gespeichertem Frame; CPU bei 2048 Samples kann viele Minuten dauern. Für einen schnellen Funktionstest 8–32 Samples/1 Frame wählen. Ein 1-KB-ZIP ohne Frames ist **kein** erfolgreiches Bild; die UI meldet künftig `[FEHLER] Kein Frame` und behält die Statuszeile auch bei langen Logs.
-- **Blender & Prozesse ohne Leaks:** SHA256-geprüfter Multithread-Installer (`xz -T<cpus>`, atomarer Swap); Prozessgruppen-Timeout (`SIGTERM → 5 s → SIGKILL` inkl. Enkelprozesse) mit Teil-Logs; Blender erzwingt Settings **nach** User-`exec` und sammelt selbst gerenderte Bilder ein statt doppelt zu rendern.
-- **Dauerhafte Arbeitskopie & Delta-Sync:** Skript, Log, Metadaten und Einzel-Outputs landen sofort im Bucket; Workspaces synchronisieren nur geänderte Dateien (`outputs_delta.zip` + `bucket_rules/index.json`).
+#### 📚 Dokumentation
 
-### Schnellstart (eigener Space / Duplicate)
-1. **Space duplizieren** (SDK `Gradio`, Python `3.12`) → `<INPUT_SPACE_ID>` = `<dein-user>/<dein-space>`.
-2. **Buckets mounten:** *Settings → Storage (Buckets)* → Read & Write → einmal **Factory reboot**:
-   - **Privater Bucket** (`<dein-user>/<dein-space>`) → **`/data`** (Owner-Daten, Jobs, Logs, `modules/`, Backups).
-   - **Optional: öffentlicher Demo-Bucket** (`<dein-user>/public_showcase_files`, Sichtbarkeit *public*) → **`/public_files`** (Tutorial, statische Demo-Seite `index.html`, Galerie). Ohne ihn nutzt die App automatisch `/data/public_showcase_files/`.
-3. **Secrets setzen** (*Settings → Variables and secrets*), zuerst sicher im Dev-/Privatbetrieb:
-   - `AGENT_HF_TOKEN` = `<INPUT_HF_TOKEN>` (Fine-grained Token **nur** mit Read/Write auf Space + Bucket [+ optional Dataset]; **0 Billing**, 0 globale Rechte).
-   - `SPACE_DEBUG_MODE=dev` (oder `true` für Chef-Ansicht ohne Rohdaten; `false` = Showcase).
-   - `AGENT_ALLOW_GPU=0` solange du keine GPU-Tests freigibst.
-   - Optional: `AGENT_APPROVER_PUBKEY` (Base64 Ed25519 Public Key für lokal signierte Agent-Calls) **oder** `AGENT_OWNER_KEY` (zufälliges, jederzeit rotierbares Owner-Passwort).
-4. **Erster Owner-Login im Browser:** Öffne die **direkte `https://<owner>-<space>.hf.space`-URL** (im HF-iFrame blockieren Browser oft Third-Party-OAuth-Cookies!) → *Sign in with Hugging Face* → deine OIDC-`sub` wird einmalig in `bucket_rules/owner_identity.json` gepinnt.
-5. **Agenten anbinden:** [`docs/MCP.md`](./docs/MCP.md) (MCP/CLI) oder [`docs/WEB_AGENT_PROMPT.md`](./docs/WEB_AGENT_PROMPT.md) (Web-Agenten).
+- [`CHANGELOG.md`](./CHANGELOG.md): Versionen und Zeitstempel
+- [`AGENTS.md`](./AGENTS.md): Space-Briefing für Agenten
+- [`docs/SECURITY.md`](./docs/SECURITY.md): Vertrauensgrenzen, OAuth-`sub`, Signaturen und lokaler Worker
+- [`docs/WEB_AGENT_PROMPT.md`](./docs/WEB_AGENT_PROMPT.md): Startvorlage für Web-Agenten
+- [`docs/MCP.md`](./docs/MCP.md): lokaler MCP-Client und Tools
+- [`docs/LIMITS.md`](./docs/LIMITS.md): gemessene Limits und Gast-Caps
+- [`docs/RULES.md`](./docs/RULES.md): Regeln für Agenten
+- [`docs/ROADMAP.md`](./docs/ROADMAP.md): Ist-Stand, offene Fragen und Pläne
 
-### Secrets & Variablen (Referenz)
-| Name | Typ | Default / Fail-closed | Wirkung |
-|---|---|---|---|
-| `AGENT_HF_TOKEN` | Secret | — | Scoped HF-Token; erkennt Bucket & Dataset automatisch über `whoami()` |
-| `AGENT_APPROVER_PUBKEY` | Variable/Secret | leer (aus) | **Öffentlicher** Ed25519-Key → erlaubt lokal signierte Owner-Agent-Requests (empfohlen) |
-| `AGENT_OWNER_KEY` | Secret | leer (aus) | Optionaler rotierbarer Owner-Key (`X-Agent-Owner-Key`) für einfache Agent-Setups |
-| `AGENT_OWNER_SUB` | Secret/Variable | leer (TOFU-Pin) | Harte Vorgabe der HF-OIDC-`sub` des Owners (überschreibt Auto-Pinning) |
-| `SPACE_DEBUG_MODE` | Variable/Secret | `false` | `false` = Showcase/fail-closed · `true` = Owner-Vollansicht · `dev` = + Rohwerte/Traces/Audit |
-| `SHOW_USER_INSTANCE_IN_UI` | Variable/Secret | folgt `SPACE_DEBUG_MODE` | `false` = 0 Instanzdaten in UI **und** API (auch für Owner beim Screensharen) · `true` = Owner-Tabelle |
-| `SHOWCASE_MODE` | Variable | `auto` | `auto` (an bei `SPACE_DEBUG_MODE=false`) · `true` · `false` |
-| `AGENT_GUEST_BLENDER_DEMO` | Variable | `1` | `0` schaltet Gast-Blender im Showcase komplett ab |
-| `AGENT_GUEST_ANON_CPU_DEMO` | Variable | `1` | `0` verlangt HF-Login auch für die Mini-CPU-Demo |
-| `AGENT_GUEST_CAN_EXECUTE` | Variable | `0` | **Nie leichtfertig auf `1` setzen:** würde eingeloggten Gästen Shell/Modelle erlauben |
-| `AGENT_ALLOW_GPU` | Variable/Secret | `1` | `0` = harter serverseitiger GPU-Stopp |
-| `AGENT_WORKER_TOKEN` | Secret | leer (aus) | Bearer-Token für deinen lokalen Worker (`/poll_signed_job`, `/report_job_result`) |
-| `AGENT_DATASET_REPO_OVERRIDE` | Variable | leer (Auto) | `<user>/<dataset>` oder `none` (ersetzt früheres `HF_DATASET_REPO`) |
-| `HF_BUCKET_ID` | Variable | Auto (`whoami` ohne Public-Buckets → `HF_SPACE_ID`) | Optionaler Override für den **privaten** Bucket |
-| `AGENT_PUBLIC_MOUNT_PATH` | Variable | `/public_files` | Mountpunkt des dedizierten Public-Buckets |
-| `AGENT_PUBLIC_BUCKET_ID` | Variable | Auto (`<user>/public_showcase_files` aus Token-Scopes) | Optionaler Public-Bucket-Override (App ändert nie Bucket-Sichtbarkeit) |
-| `AGENT_PUBLIC_MAX_FILE_MB` | Variable | `64` | Maximale Einzeldateigröße für Public-Upload/Publish (1–512) |
-| `AGENT_MAX_GPU_DURATION` | Variable | `120` | Hartes Cap (Sekunden) für dynamische `@spaces.GPU`-Dauern |
-| `AGENT_MIN_FREE_GB` | Variable | `5.0` | Freiplatz-Vorprüfung auf `/tmp` vor Jobs (inkl. Auto-Retention) |
-| `AGENT_MAX_CACHED_MODELS` | Variable | `1` | LRU-Limit geladener Pipelines im CPU-RAM |
-| `AGENT_LOG_MODE` | Variable | `normal` (`debug` in `dev`) | `off` · `normal` · `debug` (immer gescrubbt) |
+Platzhalter in den Anleitungen: `<INPUT_SPACE_ID>`, `<INPUT_HF_TOKEN>`, `<INPUT_OWNER_KEY>`, `<INPUT_APPROVER_PUBKEY>`, `<INPUT_BUCKET_ID>`, `<INPUT_LOCAL_REPO_PATH>`. Niemals echte Secrets in README, Chat, Logs oder URLs kopieren.
 
-### Öffentliche APIs (34 benannte Endpunkte – alle mit `@guarded`)
-| Bereich | `api_name` | Zugriff / Kosten |
-|---|---|---|
-| Status & TM | `/health`, `/tm_snapshot`, `/list_processes` | rollengefiltert · CPU |
-| Eigene Jobs | `/list_my_jobs`, `/attach_job`, `/stop_job` | nur eigene `actor_id` · CPU |
-| Prozesse | `/kill_process` | Owner (System/Mount/Server geschützt) · CPU |
-| Modelle | `/inspect_model` | öffentliche Repos lesbar · CPU |
-| Modelle | `/preload_model`, `/unload_models` | Owner · CPU (0 GPU-s) |
-| Bild & Video | `/generate_image` | Owner · **GPU** (Doppel-Lock) |
-| Blender | `/install_blender` | Owner · CPU |
-| Blender | `/blender_render` | Owner voll · Showcase-Gast mit AST-Sandbox & Caps · CPU / **GPU** |
-| Runner | `/run_cpu` · `/run_gpu` | Owner · CPU / **GPU** |
-| Dateien | `/list_files`, `/fetch_file`, `/list_tree` | Owner voll · Gast nur `public_showcase_files/` + eigenes Home · CPU |
-| Publish & Retention | `/publish_file`, `/cleanup_storage`, `/cleanup_public` | Owner/Agent · CPU (beide Cleanups Default = Dry-Run; `/cleanup_storage` rührt Public nie an, `/cleanup_public` schützt `manifest.json`, `index.html`, `steps/`) |
-| Verlauf & Showcase | `/list_jobs`, `/sync_jobs`, `/showcase_content` | rollengefiltert / öffentlich · CPU |
-| Settings & Backup | `/save_settings`, `/reload_settings`, `/export_backup`, `/import_backup` | Owner-only für private Werte · CPU |
-| Worker-Mailbox | `/propose_job`, `/get_proposal`, `/submit_signed_envelope` | Owner · CPU (kein Privkey!) |
-| Worker-Mailbox | `/poll_signed_job`, `/report_job_result` | `AGENT_WORKER_TOKEN` (Bearer) · CPU |
+### Was die App kann
+
+- **Identität und Rechte:** Die App leitet Rollen bei jedem Aufruf serverseitig neu ab. Auch Listener mit `api_name=False` sind geschützt. Initiale Gradio-Werte sind öffentlich neutral; private Informationen werden erst nach Prüfung geladen. Der Owner wird über eine stabile OAuth-`sub` gepinnt oder per `AGENT_OWNER_SUB` vorgegeben. Ein versteckter UI-Bereich ersetzt keine Autorisierung.
+- **Agenten und Browser:** Der Agent kann einen Job starten; der eingeloggte Owner sieht ihn später in der Jobliste, kann Logs anhängen und den registrierten Job stoppen. Die Stop-Aktion wartet nicht hinter einem langen Render in der Gradio-Queue. Niemals eine freie PID als Job-ID behandeln.
+- **Blender:** Portabler Blender mit CPU-Render, Live-Log, Bildvorschau und Ergebnis-ZIP mit Szenendatei, Snapshot und `.blend`. Ein ZIP ohne fertigen Frame ist kein erfolgreicher Render. Gäste haben nur die ausdrücklich aktivierte, begrenzte Showcase-Demo mit AST-Prüfung und Caps.
+- **Modelle:** Dynamische Inspektion öffentlicher Diffusers-Repos, CPU-Preload und Bild-/Video-Pipelines, unter anderem FLUX, SDXL, Qwen-Image und Wan. Eigene Checkpoints, LoRAs und Filter bleiben Owner-only. `cold`, `warm` und `hot` sind Laufzeitdiagnosen, keine HF-Rechnung.
+- **Task-Manager und Prozesse:** CPU/RAM, Heap getrennt vom Page-Cache, PSS und geschützte System-/Mount-Prozesse. Kindprozesse erhalten nur erlaubte Umgebungsvariablen. Timeout und Stop arbeiten mit kontrollierten Prozessgruppen.
+- **Speicher:** Privates `/data`, optional öffentliches `/public_files`. Public-Schreiben und Löschen bleiben Owner-Operationen; ohne zweiten Bucket gibt es einen definierten Präfix-Fallback. Dateien, Logs und Ergebnisse können in den Bucket synchronisiert werden.
+- **Lokaler Worker:** Vorschläge und signierte Freigaben über eine Mailbox. Der private Ed25519-Schlüssel bleibt lokal; der Space kennt nur den öffentlichen Prüfschlüssel. Der Worker-Token ist ein eigenes Secret.
+
+### Schnellstart
+
+1. Space mit Gradio-SDK und Python 3.12 duplizieren. Hardware, Preis und ZeroGPU-Quota vor GPU-Jobs prüfen.
+2. Privaten Bucket mit Schreibzugriff unter `/data` mounten. Optional einen **öffentlichen** Showcase-Bucket unter `/public_files` mounten. Sichtbarkeit und Mount-Rechte bewusst prüfen; nach Mount-Änderungen kann ein Factory-Reboot nötig sein.
+3. Secrets in den Space-Einstellungen setzen, nicht im Repo: eng begrenzter `AGENT_HF_TOKEN`, optional `AGENT_APPROVER_PUBKEY` oder `AGENT_OWNER_KEY`. `AGENT_ALLOW_GPU=0` lassen, bis GPU-Nutzung gewollt ist. Optional den stabilen Owner-`sub` über `AGENT_OWNER_SUB` vorgeben.
+4. Direkt über die `*.hf.space`-Adresse mit HF anmelden, wenn der Login im eingebetteten Frame wegen Cookie-Regeln scheitert. Owner-Identität und angezeigte Rechte prüfen.
+5. [`docs/WEB_AGENT_PROMPT.md`](./docs/WEB_AGENT_PROMPT.md) und [`docs/MCP.md`](./docs/MCP.md) lesen. Erst einen kleinen CPU-Job, dann Vorschau, Log und Stop testen. GPU nur nach konkreter Freigabe.
+
+### Wichtige Einstellungen
+
+| Name | Zweck |
+|---|---|
+| `AGENT_HF_TOKEN` | Eng begrenzter HF-Zugriff für benötigte Ressourcen; als Secret speichern |
+| `AGENT_OWNER_SUB` | Stabile Owner-Identität ohne Username-Raten |
+| `AGENT_OWNER_KEY`, `AGENT_APPROVER_PUBKEY` | Optionale Agenten-Authentifizierung; private Signierschlüssel nie auf den Space |
+| `SPACE_DEBUG_MODE`, `SHOW_USER_INSTANCE_IN_UI` | Owner-Diagnose und Sichtbarkeit von Instanzdaten |
+| `AGENT_ALLOW_GPU`, `AGENT_MAX_GPU_DURATION` | GPU-Sperre und Obergrenze, keine Aussage über tatsächliche HF-Quota |
+| `SHOWCASE_MODE`, `AGENT_GUEST_BLENDER_DEMO`, `AGENT_GUEST_ANON_CPU_DEMO` | Öffentliche Demo und Gastgrenzen |
+| `AGENT_GUEST_CAN_EXECUTE` | Standard `0`; nicht beiläufig aktivieren |
+| `AGENT_WORKER_TOKEN` | Separater Bearer-Token für die Worker-Mailbox |
+| `HF_BUCKET_ID`, `AGENT_PUBLIC_BUCKET_ID`, `AGENT_PUBLIC_MOUNT_PATH` | Private und öffentliche Speicherziele |
+| `AGENT_PUBLIC_MAX_FILE_MB`, `AGENT_MIN_FREE_GB`, `AGENT_MAX_CACHED_MODELS`, `AGENT_LOG_MODE` | Upload-, Platz-, Cache- und Log-Grenzen |
+
+### Agenten-Zugriff und Sicherheit
+
+Die benannten Gradio-APIs decken Status, eigene Jobs, Prozesse, Modell-Inspektion, Blender, Bild/Video, CPU/GPU-Runner, Dateien, Einstellungen, Showcase und Worker-Mailbox ab. Sie sind kein eigener REST-Server. MCP arbeitet in dieser Version lokal über stdio und den Gradio-Client. Einzelne Aktionen haben unterschiedliche Rechte und Kosten: öffentlich lesbare Statusdaten sind rollengefiltert; Publizieren, Backups, Shell und GPU sind nicht für beliebige Besucher freigegeben. Für konkrete Tool-Parameter und Grenzen gelten [`docs/MCP.md`](./docs/MCP.md) und [`docs/SECURITY.md`](./docs/SECURITY.md). Kein grüner Test ersetzt eine Prüfung deiner Space-Konfiguration.
 
 </details>
 
-
 ---
 
-
-
 <details>
-
   <summary> 🇬🇧 English
-    
+
   </summary>
 
+### What is this?
 
+An agent workstation for Hugging Face Spaces or local use, built for CPU-first workflows. Agents currently use a **local MCP stdio server**, `agent_client.py` and the guarded Gradio endpoints. Gradio is the human interface for HF login, testing, previews, live logs and emergency stop. A standalone MCP Streamable HTTP, SSE or Quart service is **not shipped here**.
 
+The lazy-admin idea is simple: build a reusable workstation once instead of repeating model setups and tests. Available or free CPU, RAM and GPU resources depend on the actual Space and account. Requested GPU duration is not a billing receipt.
 
+#### Documentation
 
-### Highlights
-- **Fail-closed by design:** Single env bootstrap + purge of app secrets; allowlist-only child env; initial Gradio `/config` contains zero private values; every listener (even `api_name=False`) re-derives roles per call from `gr.OAuthProfile` (never `gr.State`).
-- **Stable owner identity:** HF-OIDC `sub` pinned on first owner login (`bucket_rules/owner_identity.json`) or enforced via `AGENT_OWNER_SUB` – immune to username renames/recycling. Owner sign-in should use the direct `*.hf.space` URL (third-party cookies in iframes).
-- **Local-first signing:** Optional local Ed25519 request signing (`AGENT_APPROVER_PUBKEY` on Space) and a keyless proposal mailbox for your local approval worker. Private keys never live on the Space.
-- **Dynamic models (image & video):** No hardcoded whitelist. `/inspect_model` resolves any HF diffusers pipeline (`model_index.json` + safetensors sizes) – FLUX, SDXL, Qwen-Image, Wan video, single-file `.safetensors` and stacked LoRAs (custom/private assets owner-only). Reports `cold` / `warm` / `hot` runs with load/transfer/inference timings.
-- **Honest Task Manager & Agent↔Browser bridge:** Compact 1-line header, single set of meters separating heap (`anon`) from reclaimable page cache (`file`), PSS per category (`System/App/Tools/AI`), auto-refresh 3 s (1–60 s), and live attach/stop for agent-started jobs from any verified owner browser session.
-- **Dual-bucket public showcase (opt-outable):** `public_showcase_files/<key>` routes to the dedicated world-readable bucket mounted at `/public_files` (`<user>/public_showcase_files`: static `index.html` demo page, `manifest.json`, `steps/`, `gallery/`, `public_index.json`), falling back to `/data/public_showcase_files/` when no second bucket is mounted. Only owner-guarded app endpoints can write (`/publish_file`, max `AGENT_PUBLIC_MAX_FILE_MB`, secret filenames blocked, deterministic `gallery/<hash8>_<name>`) or clean (`/cleanup_public`, dry-run by default, core tutorial protected). Guests get a strictly capped Blender demo (AST scene-builder allowlist + alias resolution + restricted runtime builtins); guest GPU requires HF sign-in and uses **the guest's own ZeroGPU quota**.
-- **Durable delta-sync & process-group safety:** Immediate per-file persistence to the bucket, delta-only workspace sync, SHA256-verified multithreaded Blender setup, post-`exec` render-setting enforcement, and whole-process-group timeout (`SIGTERM → SIGKILL`) returning partial logs and finished frames.
+- [`CHANGELOG.md`](./CHANGELOG.md): versions and timestamps
+- [`AGENTS.md`](./AGENTS.md): live agent briefing
+- [`docs/SECURITY.md`](./docs/SECURITY.md): trust boundaries, OAuth `sub`, signing and local worker
+- [`docs/WEB_AGENT_PROMPT.md`](./docs/WEB_AGENT_PROMPT.md): web-agent setup prompt
+- [`docs/MCP.md`](./docs/MCP.md): local MCP client and tools
+- [`docs/LIMITS.md`](./docs/LIMITS.md): measured limits and guest caps
+- [`docs/RULES.md`](./docs/RULES.md): rules for agents
+- [`docs/ROADMAP.md`](./docs/ROADMAP.md): current state, open questions and plans
 
-### Repository layout
-- `app.py`, `i18n.py` – fail-closed Gradio UI, Verify-First load, 34 guarded named APIs, DE/EN bindings, live `AGENTS.md`
-- `runtime_config.py`, `security_guard.py` – env bootstrap, `SecretBox` + scrubber, OIDC `sub` & Ed25519 auth, payload-free deny audit, universal listener guard
-- `jobregistry.py`, `mailbox.py` – cross-session job attach/stop registry & keyless local-worker proposal mailbox
-- `models.py` – dynamic hub model inspection, RAM-guarded CPU preload (`cold/warm/hot`), LoRAs/filters, heap-verified unload
-- `workers.py` – process-group runner, live-log generators, guest AST sandbox & caps, SHA256/multithread Blender installer, post-`exec` enforcement, image/video inference
-- `taskmgr.py`, `limits.py` – cgroup CPU/heap/cache metrics, categorized PSS process table, protected FUSE/server PIDs, allowlist child env
-- `storage.py` – dual-bucket router (`/data` private + `/public_files` public + `list_bucket_tree` API fallback), scope-safe bucket detection, TOFU `sub` pin, delta sync, private & public indexes, `/cleanup_storage` + `/cleanup_public`, guarded publish
-- `agent_client.py`, `mcp_server.py`, `requirements-client.txt`, `integrations/` – local SDK/CLI (with local Ed25519 signing) & 30-tool MCP stdio server
-- `tests/test_offline.py` – offline/CPU security & E2E Blender tests (0 GPU)
-- `docs/` – `SECURITY.md`, `LIMITS.md`, `RULES.md`, `MCP.md`, `WEB_AGENT_PROMPT.md`
+Documentation placeholders: `<INPUT_SPACE_ID>`, `<INPUT_HF_TOKEN>`, `<INPUT_OWNER_KEY>`, `<INPUT_APPROVER_PUBKEY>`, `<INPUT_BUCKET_ID>`, `<INPUT_LOCAL_REPO_PATH>`. Never paste real secrets into the README, chat, logs or URLs.
+
+### Features
+
+- **Identity and permissions:** Every listener, including `api_name=False`, derives permissions again on the server. Initial Gradio component values are public-safe. Private data is loaded only after verification. Owner identity is pinned to a stable OAuth `sub` or configured using `AGENT_OWNER_SUB`. A hidden UI control is not an authorization boundary.
+- **Agent to browser:** An agent can start a job; the owner can log in later, find it, attach its live log and stop the registered job. Emergency stop is not stuck behind a long render in the Gradio queue. Arbitrary PIDs are not job IDs.
+- **Blender:** Portable Blender, CPU rendering, live logs, image preview and an output ZIP with the user scene, snapshot and `.blend` file. A ZIP with no finished frame does not mean success. Guests get only an explicitly enabled, capped showcase demo with AST checks.
+- **Models:** Dynamic inspection of public Diffusers repositories, CPU preloading and image/video pipelines including FLUX, SDXL, Qwen-Image and Wan. Custom checkpoints, LoRAs and filters are owner-only. `cold`, `warm` and `hot` describe runtime phases, not HF billing.
+- **Task manager and processes:** CPU/RAM readings, heap separate from reclaimable page cache, PSS and protected system/mount processes. Child processes receive an allowlist of environment variables; timeouts and stops target controlled process groups.
+- **Storage:** Private `/data` and optional public `/public_files`. Public writes and cleanup are owner operations; a defined prefix fallback exists without a second bucket. Outputs, logs and working files can be synced to the bucket.
+- **Local worker:** A proposal mailbox and signed approvals. The Ed25519 private key stays local, while the Space holds only the public verification key. The worker token is a separate secret.
+
+### Quick start
+
+1. Duplicate the Space using the Gradio SDK and Python 3.12. Check hardware availability, pricing and ZeroGPU quota before GPU work.
+2. Mount a writable private bucket at `/data`. Optionally mount a **public** showcase bucket at `/public_files`. Review visibility and permissions. Mount changes may require a factory reboot.
+3. Set secrets in Space settings, never in the repository: a narrowly scoped `AGENT_HF_TOKEN`, optionally `AGENT_APPROVER_PUBKEY` or `AGENT_OWNER_KEY`. Keep `AGENT_ALLOW_GPU=0` until GPU use is intentional. Optionally set the stable owner `sub` using `AGENT_OWNER_SUB`.
+4. Sign in through the direct `*.hf.space` URL if embedded login fails because of browser cookie rules. Confirm the displayed owner identity and permissions.
+5. Read [`docs/WEB_AGENT_PROMPT.md`](./docs/WEB_AGENT_PROMPT.md) and [`docs/MCP.md`](./docs/MCP.md). Start with a small CPU job; inspect its preview and log, then try stop. Approve GPU work per call.
+
+### Key settings
+
+| Name | Purpose |
+|---|---|
+| `AGENT_HF_TOKEN` | Narrowly scoped HF access to required resources; store as a secret |
+| `AGENT_OWNER_SUB` | Stable owner identity instead of guessing from a username |
+| `AGENT_OWNER_KEY`, `AGENT_APPROVER_PUBKEY` | Optional agent authentication; signing private keys stay off the Space |
+| `SPACE_DEBUG_MODE`, `SHOW_USER_INSTANCE_IN_UI` | Owner diagnostics and instance-data visibility |
+| `AGENT_ALLOW_GPU`, `AGENT_MAX_GPU_DURATION` | GPU gate and duration cap, not actual HF quota consumption |
+| `SHOWCASE_MODE`, `AGENT_GUEST_BLENDER_DEMO`, `AGENT_GUEST_ANON_CPU_DEMO` | Public demo and guest limits |
+| `AGENT_GUEST_CAN_EXECUTE` | Defaults to `0`; do not enable casually |
+| `AGENT_WORKER_TOKEN` | Separate bearer token for the worker mailbox |
+| `HF_BUCKET_ID`, `AGENT_PUBLIC_BUCKET_ID`, `AGENT_PUBLIC_MOUNT_PATH` | Private and public storage targets |
+| `AGENT_PUBLIC_MAX_FILE_MB`, `AGENT_MIN_FREE_GB`, `AGENT_MAX_CACHED_MODELS`, `AGENT_LOG_MODE` | Upload, free-space, cache and logging limits |
+
+### Agent access and safety
+
+The named Gradio APIs cover health, own jobs, processes, model inspection, Blender, image/video, CPU/GPU runners, files, settings, showcase and the worker mailbox. They are not a standalone REST server. MCP currently runs locally over stdio and the Gradio client. Each operation has its own rights and costs: public status is role-filtered; publishing, backup, shell and GPU work are not available to arbitrary visitors. For exact tools and limits, read [`docs/MCP.md`](./docs/MCP.md) and [`docs/SECURITY.md`](./docs/SECURITY.md). A passing test does not certify your Space configuration.
 
 </details>
 
 ---
-
-
 
 <details>
-
   <summary> 🇹🇷 Türkçe
-    
+
   </summary>
 
+### Bu proje nedir?
 
+Hugging Face Spaces üzerinde veya yerel olarak kullanılabilen, önce CPU işlerine odaklanan bir ajan çalışma istasyonudur. Ajanlar şu anda **yerel MCP stdio sunucusu**, `agent_client.py` ve korumalı Gradio uç noktaları üzerinden çalışır. Gradio ise insanların HF ile giriş yapması, test etmesi, önizleme ve canlı günlükleri görmesi ve acil durumda işi durdurması içindir. Bağımsız bir MCP Streamable HTTP, SSE veya Quart servisi **bu sürümde yoktur**.
 
+Tembel sistem yöneticisi fikri şu: aynı model kurulumunu ve testi tekrar tekrar yapmak yerine bir kez işe yarayan bir istasyon kur. Hangi CPU, RAM veya GPU kaynaklarının mevcut ya da ücretsiz olduğu kullanılan Space'e ve hesaba bağlıdır. İstenen GPU süresi gerçek fatura veya kota tüketimi değildir.
 
-### Öne Çıkanlar
+#### Belgeler
 
-* **Tasarım gereği fail-closed (güvenli kapanma):** Tek seferlik env önyüklemesi (bootstrap) ve uygulama gizli anahtarlarının (secrets) bellekten temizlenmesi; alt süreçler (child env) için yalnızca izin listesi (allowlist) kullanımı; başlangıçtaki Gradio `/config` çıktısının sıfır özel değer içermesi; her dinleyicinin (`api_name=False` dahil) her çağrıda rolleri `gr.State` yerine doğrudan `gr.OAuthProfile` üzerinden yeniden türetmesi.
-* **Kararlı sahip (owner) kimliği:** İlk sahip girişinde HF-OIDC `sub` değerinin sabitlenmesi (`bucket_rules/owner_identity.json`) veya `AGENT_OWNER_SUB` ile zorunlu kılınması – kullanıcı adı değişikliklerine veya hesap geri dönüşümüne karşı tamamen dayanıklıdır. Sahip girişi doğrudan `*.hf.space` URL'si üzerinden yapılmalıdır (iframe içindeki üçüncü taraf çerez kısıtlamaları nedeniyle).
-* **Yerel öncelikli (local-first) imzalama:** İsteğe bağlı yerel Ed25519 istek imzalama (Space üzerinde `AGENT_APPROVER_PUBKEY`) ve yerel onay işçiniz (approval worker) için anahtarsız öneri posta kutusu (proposal mailbox). Özel anahtarlar (private keys) hiçbir zaman Space üzerinde tutulmaz.
-* **Dinamik modeller (görsel ve video):** Sabit kodlanmış beyaz liste (whitelist) yoktur. `/inspect_model` herhangi bir HF diffusers ardışık düzenini (`model_index.json` + safetensors boyutları) çözümler – FLUX, SDXL, Qwen-Image, Wan video, tek dosyalık `.safetensors` ve üst üste eklenmiş LoRA'lar (özel/gizli varlıklar yalnızca sahip erişimine açıktır). Yükleme, aktarım ve çıkarım (inference) süreleriyle birlikte `cold` / `warm` / `hot` çalışma durumlarını raporlar.
-* **Gerçekçi Görev Yöneticisi ve Ajan↔Tarayıcı köprüsü:** Kompakt tek satırlık üst bilgi, yığın belleği (`anon`) geri kazanılabilir sayfa önbelleğinden (`file`) ayıran tekil ölçüm seti, kategori bazlı PSS (`System/App/Tools/AI`), 3 sn otomatik yenileme (1–60 sn) ve doğrulanmış herhangi bir sahip tarayıcı oturumundan ajan tarafından başlatılan işlere canlı bağlanma/durdurma desteği.
-* **Çift depolama alanlı (dual-bucket) herkese açık vitrin (isteğe bağlı kapatılabilir):** `public_showcase_files/<key>` yolu `/public_files` altına bağlanan herkese açık okunabilir depolama alanına (`<user>/public_showcase_files`: statik `index.html` demo sayfası, `manifest.json`, `steps/`, `gallery/`, `public_index.json`) yönlendirilir; ikinci bir bucket bağlı değilse `/data/public_showcase_files/` dizinine geri döner. Yalnızca sahip korumalı uygulama uç noktaları yazma (`/publish_file`, maks. `AGENT_PUBLIC_MAX_FILE_MB`, gizli dosya adları engelli, deterministik `gallery/<hash8>_<name>`) veya temizleme (`/cleanup_public`, varsayılan olarak dry-run, temel eğitim dosyaları korumalı) yapabilir. Misafirler sıkı şekilde sınırlandırılmış bir Blender demosu alır (AST sahne oluşturucu izin listesi + takma ad çözümleme + kısıtlanmış çalışma zamanı yerleşik işlevleri); misafir GPU kullanımı HF girişi gerektirir ve **misafirin kendi ZeroGPU kotasını** kullanır.
-* **Dayanıklı delta-sync ve süreç grubu güvenliği:** Bucket'a dosya bazında anında kalıcı kayıt, yalnızca farkları (delta) eşitleyen çalışma alanı senkronizasyonu, SHA256 doğrulamalı çok iş parçacıklı Blender kurulumu, `exec` sonrası render ayarlarının zorunlu uygulanması ve kısmi günlükler (logs) ile tamamlanmış kareleri döndüren tam süreç grubu zaman aşımı (`SIGTERM → SIGKILL`).
+- [`CHANGELOG.md`](./CHANGELOG.md): sürümler ve zaman damgaları
+- [`AGENTS.md`](./AGENTS.md): ajanlar için çalışma bilgileri
+- [`docs/SECURITY.md`](./docs/SECURITY.md): güven sınırları, OAuth `sub`, imzalama ve yerel işçi
+- [`docs/WEB_AGENT_PROMPT.md`](./docs/WEB_AGENT_PROMPT.md): web ajanı başlangıç yönergesi
+- [`docs/MCP.md`](./docs/MCP.md): yerel MCP istemcisi ve araçlar
+- [`docs/LIMITS.md`](./docs/LIMITS.md): ölçülen sınırlar ve misafir kotaları
+- [`docs/RULES.md`](./docs/RULES.md): ajan kuralları
+- [`docs/ROADMAP.md`](./docs/ROADMAP.md): mevcut durum, açık sorular ve planlar
 
-### Depo (Repository) Yapısı
+Belgelerdeki yer tutucular: `<INPUT_SPACE_ID>`, `<INPUT_HF_TOKEN>`, `<INPUT_OWNER_KEY>`, `<INPUT_APPROVER_PUBKEY>`, `<INPUT_BUCKET_ID>`, `<INPUT_LOCAL_REPO_PATH>`. Gerçek gizli bilgileri README'ye, sohbete, günlüklere veya URL'lere koymayın.
 
-* `app.py`, `i18n.py` – fail-closed Gradio arayüzü, Verify-First yükleme, 34 korumalı adlandırılmış API, DE/EN dil bağlantıları, canlı `AGENTS.md`
-* `runtime_config.py`, `security_guard.py` – env önyüklemesi, `SecretBox` + temizleyici (scrubber), OIDC `sub` ve Ed25519 kimlik doğrulaması, yük (payload) içermeyen reddetme denetimi, evrensel dinleyici koruması
-* `jobregistry.py`, `mailbox.py` – oturumlar arası iş bağlama/durdurma kayıt defteri ve anahtarsız yerel işçi öneri posta kutusu
-* `models.py` – dinamik Hub model incelemesi, RAM korumalı CPU ön yüklemesi (`cold/warm/hot`), LoRA'lar/filtreler, yığın (heap) doğrulamalı bellekten boşaltma
-* `workers.py` – süreç grubu çalıştırıcısı, canlı günlük üreteçleri, misafir AST korumalı alanı (sandbox) ve sınırları, SHA256/çok iş parçacıklı Blender yükleyicisi, `exec` sonrası kural zorlama, görsel/video çıkarımı
-* `taskmgr.py`, `limits.py` – cgroup CPU/heap/cache metrikleri, kategorize edilmiş PSS süreç tablosu, korumalı FUSE/sunucu PID'leri, izin listeli alt süreç ortamı (child env)
-* `storage.py` – çift bucket yönlendiricisi (`/data` özel + `/public_files` herkese açık + `list_bucket_tree` API yedeği), kapsam güvenli bucket algılama, TOFU `sub` sabitleme, delta senkronizasyonu, özel ve genel dizinler, `/cleanup_storage` + `/cleanup_public`, korumalı yayınlama
-* `agent_client.py`, `mcp_server.py`, `requirements-client.txt`, `integrations/` – yerel SDK/CLI (yerel Ed25519 imzalama ile) ve 30 araçlı MCP stdio sunucusu
-* `tests/test_offline.py` – çevrimdışı/CPU güvenlik ve uçtan uca (E2E) Blender testleri (0 GPU)
-* `docs/` – `SECURITY.md`, `LIMITS.md`, `RULES.md`, `MCP.md`, `WEB_AGENT_PROMPT.md`
+### Özellikler
+
+- **Kimlik ve yetki:** `api_name=False` olanlar dahil tüm dinleyiciler her çağrıda yetkiyi sunucu tarafında yeniden belirler. İlk Gradio bileşenleri herkese açık güvenli değerlerle açılır; özel bilgiler ancak doğrulamadan sonra yüklenir. Sahip kimliği kararlı OAuth `sub` değerine sabitlenir veya `AGENT_OWNER_SUB` ile tanımlanır. Gizli bir düğme tek başına yetkilendirme değildir.
+- **Ajan ve tarayıcı:** Ajan işi başlatabilir; sahip daha sonra giriş yapıp işi bulabilir, canlı günlüğü izleyebilir ve kayıtlı işi durdurabilir. Acil durdurma uzun bir Gradio render kuyruğunun arkasında beklemez. Rastgele PID değerleri iş kimliği değildir.
+- **Blender:** Taşınabilir Blender ile CPU render, canlı günlük, görsel önizleme ve kullanıcı sahnesi, anlık görüntü ile `.blend` dosyasını içeren sonuç ZIP'i. Tamamlanmış kare olmadan üretilen ZIP başarı sayılmaz. Misafirler ancak açıkça etkinleştirilmiş, AST denetimli ve sıkı sınırları olan vitrini kullanabilir.
+- **Modeller:** FLUX, SDXL, Qwen-Image ve Wan dahil herkese açık Diffusers depolarını dinamik inceleme, CPU'da ön yükleme ve görsel/video işlem hatları. Özel checkpoint, LoRA ve filtreler yalnızca sahibe açıktır. `cold`, `warm` ve `hot` çalışma aşamalarını anlatır; HF faturası değildir.
+- **Görev yöneticisi ve süreçler:** CPU/RAM ölçümleri, geri kazanılabilir sayfa önbelleğinden ayrı heap, PSS ve korunan sistem/mount süreçleri. Alt süreçler yalnızca izin listesindeki ortam değişkenlerini alır; zaman aşımı ve durdurma kontrollü süreç gruplarına uygulanır.
+- **Depolama:** Özel `/data` ve isteğe bağlı herkese açık `/public_files`. Herkese açık alana yazma ve temizleme yalnızca sahip işlemidir; ikinci bucket yoksa tanımlı bir önek yedeği vardır. Sonuçlar, günlükler ve çalışma dosyaları bucket'a eşitlenebilir.
+- **Yerel işçi:** Teklif posta kutusu ve imzalı onaylar. Ed25519 özel anahtarı yerelde kalır; Space yalnızca açık doğrulama anahtarını tutar. İşçi token'ı ayrı bir gizli bilgidir.
+
+### Hızlı başlangıç
+
+1. Space'i Gradio SDK ve Python 3.12 ile çoğaltın. GPU işi başlatmadan önce donanımın kullanılabilirliğini, fiyatı ve ZeroGPU kotasını kontrol edin.
+2. Yazılabilir özel bucket'ı `/data` konumuna bağlayın. İsteğe bağlı **herkese açık** vitrin bucket'ını `/public_files` konumuna bağlayın. Görünürlük ve izinleri denetleyin; mount değişikliği factory reboot gerektirebilir.
+3. Gizli bilgileri depoya değil Space ayarlarına ekleyin: dar kapsamlı `AGENT_HF_TOKEN`, isteğe bağlı `AGENT_APPROVER_PUBKEY` veya `AGENT_OWNER_KEY`. GPU kullanımı bilinçli olarak açılana dek `AGENT_ALLOW_GPU=0` tutun. İsterseniz kararlı sahip `sub` değerini `AGENT_OWNER_SUB` ile ayarlayın.
+4. Gömülü giriş çerez kuralları yüzünden çalışmıyorsa doğrudan `*.hf.space` adresinden HF ile giriş yapın. Görünen sahip kimliğini ve yetkileri kontrol edin.
+5. [`docs/WEB_AGENT_PROMPT.md`](./docs/WEB_AGENT_PROMPT.md) ve [`docs/MCP.md`](./docs/MCP.md) belgelerini okuyun. Küçük bir CPU işiyle başlayın; önizleme ve günlüğe bakın, ardından durdurmayı deneyin. GPU işlemlerine her çağrı için ayrı onay verin.
+
+### Önemli ayarlar
+
+| Ad | Amaç |
+|---|---|
+| `AGENT_HF_TOKEN` | Gerekli kaynaklarla sınırlı HF erişimi; gizli bilgi olarak saklayın |
+| `AGENT_OWNER_SUB` | Kullanıcı adına güvenmek yerine kararlı sahip kimliği |
+| `AGENT_OWNER_KEY`, `AGENT_APPROVER_PUBKEY` | İsteğe bağlı ajan kimlik doğrulaması; özel imza anahtarları Space dışında kalır |
+| `SPACE_DEBUG_MODE`, `SHOW_USER_INSTANCE_IN_UI` | Sahip tanılama bilgisi ve örnek verilerinin görünürlüğü |
+| `AGENT_ALLOW_GPU`, `AGENT_MAX_GPU_DURATION` | GPU kapısı ve süre sınırı; gerçek HF kota tüketimi değil |
+| `SHOWCASE_MODE`, `AGENT_GUEST_BLENDER_DEMO`, `AGENT_GUEST_ANON_CPU_DEMO` | Herkese açık vitrin ve misafir sınırları |
+| `AGENT_GUEST_CAN_EXECUTE` | Varsayılan `0`; düşünmeden açmayın |
+| `AGENT_WORKER_TOKEN` | İşçi posta kutusu için ayrı bearer token |
+| `HF_BUCKET_ID`, `AGENT_PUBLIC_BUCKET_ID`, `AGENT_PUBLIC_MOUNT_PATH` | Özel ve herkese açık depolama hedefleri |
+| `AGENT_PUBLIC_MAX_FILE_MB`, `AGENT_MIN_FREE_GB`, `AGENT_MAX_CACHED_MODELS`, `AGENT_LOG_MODE` | Yükleme, boş alan, önbellek ve günlük sınırları |
+
+### Ajan erişimi ve güvenlik
+
+Adlandırılmış Gradio API'leri durum, kendi işleri, süreçler, model inceleme, Blender, görsel/video, CPU/GPU çalıştırıcıları, dosyalar, ayarlar, vitrin ve işçi posta kutusunu kapsar. Bunlar bağımsız bir REST sunucusu değildir. MCP şu anda yerelde stdio ve Gradio istemcisi üzerinden çalışır. Her işlemin ayrı yetkisi ve maliyeti vardır: herkese açık durum bilgileri role göre filtrelenir; yayımlama, yedekleme, kabuk ve GPU işleri rastgele ziyaretçilere açık değildir. Kesin araç parametreleri ve sınırlar için [`docs/MCP.md`](./docs/MCP.md) ile [`docs/SECURITY.md`](./docs/SECURITY.md) belgelerine bakın. Başarılı bir test, Space yapılandırmanızın güvenli olduğunu tek başına kanıtlamaz.
 
 </details>
 
 ---
+
 
 ### Credits
 @VolkanSah
