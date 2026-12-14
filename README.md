@@ -260,6 +260,8 @@ Adlandırılmış Gradio API'leri durum, kendi işleri, süreçler, model incele
 ### Credits
 @VolkanSah
 
+---
+
 
 ### For the crazy ones
 ![crazy ones](tim-and-eric-mind-blown.gif)
