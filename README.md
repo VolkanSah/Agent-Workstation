@@ -57,7 +57,17 @@ and a Linux-style **dual HF Bucket** layout: **private `/data`** + optional dedi
 Designed for open standards (**`gradio_client` + MCP**): works with any MCP-compatible client, shell/web agents,
 and custom automation – **no OpenAI support/adapters**, no hardcoded personal IDs, and **private signing keys stay local**.
 
-📚 **Dokumentation / Docs:**
+
+
+---
+
+<details>
+
+  <summary> 🇩🇪 Deutsch
+    
+  </summary>
+
+#### 📚 **Dokumentation / Docs:**
 - [`CHANGELOG.md`](./CHANGELOG.md) – Versionshistorie mit Zeitstempeln / Timestamped history
 - [`AGENTS.md`](./AGENTS.md) – Auto-generiertes Space-Briefing / Auto-generated live agent briefing
 - [`docs/SECURITY.md`](./docs/SECURITY.md) – **Vertrauensgrenzen, OAuth-`sub`-Pinning, Ed25519 & lokaler Worker / Trust boundaries**
@@ -69,16 +79,6 @@ and custom automation – **no OpenAI support/adapters**, no hardcoded personal 
 
 > **Platzhalter-Konvention / Placeholder convention:** `<INPUT_SPACE_ID>` (`<your-user>/<your-space>`),
 > `<INPUT_HF_TOKEN>`, `<INPUT_OWNER_KEY>`, `<INPUT_APPROVER_PUBKEY>`, `<INPUT_BUCKET_ID>`, `<INPUT_LOCAL_REPO_PATH>`.
-
----
-
-<details>
-
-  <summary> 🇩🇪 Deutsch
-    
-  </summary>
-
-
 
 
 ### Highlights
