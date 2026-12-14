@@ -49,8 +49,8 @@ So what do I do... I know, crazy...
 <!-- Docs updated: 2026-12-07 13:13 UTC -->
 
 # Agent Workstation - boilerplate (DE / EN)
-Bilingual (Deutsch/English) Gradio workstation on Hugging Face Spaces for **CPU-first** agent workflows,
-with **fail-closed HF-OAuth security**, a **compact live Task Manager**, portable **Blender Cycles**,
+Bilingual (Deutsch/English) Gradio workstation on Hugging Face Spaces (and similar) & local for **CPU-first** agent workflows,
+with **fail-closed HF-OAuth security** for Gradio UI, a **compact live Task Manager**, portable **Blender Cycles**,
 **dynamic Diffusers image & video pipelines** (FLUX, SDXL, Qwen-Image, Wan, single-file `.safetensors` + LoRAs),
 and a Linux-style **dual HF Bucket** layout: **private `/data`** + optional dedicated **public `/public_files`** for demo pages & showcase.
 
@@ -72,9 +72,14 @@ and custom automation – **no OpenAI support/adapters**, no hardcoded personal 
 
 ---
 
-> **Plan, nicht aktueller Stand:** Der interaktive Showcase mit Gast-Compute existiert noch. Ein späterer PR soll ihn nach Review durch einen optionalen, rein erklärenden Public-Bereich (`showcase.py`) mit Bildern, öffentlichen Repo-Links und Clone-Anleitung ersetzen. Kein fremder Compute auf Owner-Quota. Die Diskrepanz „UI 5 Samples, Joblog 2048“ ist offen; aktueller Stand und sichere Migrations-Gates: [`docs/ROADMAP.md`](./docs/ROADMAP.md).
+<details>
 
-## 🇩🇪 Deutsch
+  <summary> 🇩🇪 Deutsch
+    
+  </summary>
+
+
+
 
 ### Highlights
 - **Fail-closed Sicherheit von Grund auf:**
@@ -149,9 +154,22 @@ and custom automation – **no OpenAI support/adapters**, no hardcoded personal 
 | Worker-Mailbox | `/propose_job`, `/get_proposal`, `/submit_signed_envelope` | Owner · CPU (kein Privkey!) |
 | Worker-Mailbox | `/poll_signed_job`, `/report_job_result` | `AGENT_WORKER_TOKEN` (Bearer) · CPU |
 
+</details>
+
+
 ---
 
-## 🇬🇧 English
+
+
+<details>
+
+  <summary> 🇬🇧 English
+    
+  </summary>
+
+
+
+
 
 ### Highlights
 - **Fail-closed by design:** Single env bootstrap + purge of app secrets; allowlist-only child env; initial Gradio `/config` contains zero private values; every listener (even `api_name=False`) re-derives roles per call from `gr.OAuthProfile` (never `gr.State`).
@@ -174,8 +192,20 @@ and custom automation – **no OpenAI support/adapters**, no hardcoded personal 
 - `tests/test_offline.py` – offline/CPU security & E2E Blender tests (0 GPU)
 - `docs/` – `SECURITY.md`, `LIMITS.md`, `RULES.md`, `MCP.md`, `WEB_AGENT_PROMPT.md`
 
+</details>
 
-## 🇹🇷 Türkçe
+---
+
+
+
+<details>
+
+  <summary> 🇹🇷 Türkçe
+    
+  </summary>
+
+
+
 
 ### Öne Çıkanlar
 
@@ -199,3 +229,10 @@ and custom automation – **no OpenAI support/adapters**, no hardcoded personal 
 * `agent_client.py`, `mcp_server.py`, `requirements-client.txt`, `integrations/` – yerel SDK/CLI (yerel Ed25519 imzalama ile) ve 30 araçlı MCP stdio sunucusu
 * `tests/test_offline.py` – çevrimdışı/CPU güvenlik ve uçtan uca (E2E) Blender testleri (0 GPU)
 * `docs/` – `SECURITY.md`, `LIMITS.md`, `RULES.md`, `MCP.md`, `WEB_AGENT_PROMPT.md`
+
+</details>
+
+---
+
+### Credits
+@VolkanSah
