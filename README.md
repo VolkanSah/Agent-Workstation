@@ -262,7 +262,9 @@ Adlandırılmış Gradio API'leri durum, kendi işleri, süreçler, model incele
 
 
 ### For the crazy ones
-Still testing with an [Arena.ai](https://arena.ai) agent. I give it 192 CPUs, 2 TB RAM and 2 RTX 6000s. Better than its own 2 CPUs, 1.9 GB RAM and a 128 GB bucket. 😄
+![crazy ones](tim-and-eric-mind-blown.gif)
+
+**Still testing with an [Arena.ai](https://arena.ai) agent. I give it 192 CPUs, 2 TB RAM and 2 RTX 6000s. Better than its own 2 CPUs, 1.9 GB RAM and a 128 GB bucket.** 😄
 
 > The agent survived. The Gradio chains are under observation.
 
