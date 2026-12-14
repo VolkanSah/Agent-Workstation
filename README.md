@@ -53,7 +53,7 @@ I am a lazy admin. That means I would rather spend a week building a workstation
 ---
 
 # Agent Workstation - boilerplate (DE / EN )
-> TR soon, sorry
+> TR-UI soon, sorry
 
 Give your agents room to work. Start with the hardware you have and scale when your account, Space and budget allow it. Hate rebuilding models and waiting to test AI ideas? This is an agent-first workstation with MCP over stdio, a guarded Gradio API and a human UI for login, previews, logs and stopping jobs. Read `/docs` first. Really! 😄
 
